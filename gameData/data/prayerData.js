@@ -1,4 +1,4 @@
-import {acidArrow, divinaIntervention, modusDomini} from "./prayerEffects.js";
+import { divinaIntervention, modusDomini } from "./prayerEffects.js";
 
 export const prayerData = {
     "id": "prayers",
@@ -30,6 +30,18 @@ export const prayerData = {
                 "type": "acid"
             },
             "cost": 5, // mysticism
+            "isCombat": true,
+            "school": ""
+        },
+        {
+            "id": "sound-wave",
+            "name": "Sound Wave",
+            "requirement": 1, // prayer
+            "effect": {
+                "damage": 5,
+                "type": "sound"
+            },
+            "cost": 3, // mysticism
             "isCombat": true,
             "school": ""
         }

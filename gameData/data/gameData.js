@@ -6,6 +6,8 @@ import { StationaryEnemy } from "../StationaryEnemy.js";
 export const gameData = {
     playerCoordinates: {x: 0, y: 1},
 
+    currentLocation: "",
+
     playerCharacteristics: {
         reputation: 5,
         might: 5,
@@ -15,7 +17,7 @@ export const gameData = {
 
     pollen: 10,
 
-    prayers: ["modus-domini", "divina-intervention", "acid-arrow"],
+    prayers: ["modus-domini", "divina-intervention", "acid-arrow", "sound-wave"],
 
     health: 20,
     currentHealth: 20,
@@ -152,6 +154,7 @@ export function parseLevelData(id, spawnPosition) {
     mapRender(map, playerCoordinates);
 
     stationaryEnemies = createStationaryEnemies() || [];
+    gameData.currentLocation = levelId;
 }
 
 export { levelData, levelId, chapterName, map, sections, playerCoordinates, stationaryEnemies };

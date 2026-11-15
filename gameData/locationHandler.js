@@ -41,15 +41,22 @@ export function handleDungeonAccess(id, locationCoordinates) {
     noBtn.onclick = () => {
         gameData.isEventActive = false;
         dungeonWindow.classList.add("hidden");
+        // control buttons before entering another dungeon
+        yesBtn.classList.remove("hidden");
+        fightGuardianBtn.classList.add("hidden");
+        unlockBtn.classList.add("hidden");
     };
 
+    // TODO fix the bug with buttons
     let isGuardianDefeated = gameData.combatOutcomes.find(enemy => enemy.id === location.isGuarded.id);
 
     if (location.isGuarded && !isGuardianDefeated && location.isLocked) {
         handleGuardian(isGuardianDefeated, location);
-    } else if (location.isGuarded && !isGuardianDefeated) {
+    }
+    else if (location.isGuarded && !isGuardianDefeated) {
         handleGuardian(isGuardianDefeated, location);
-    } else if (location.isLocked) {
+    }
+    else if (location.isLocked) {
         handleLock(location);
     } else {
         if (hasDiscovered) {

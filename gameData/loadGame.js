@@ -1,10 +1,12 @@
-import { displayMight,
+import {
+    displayMight,
     displayPollen,
     displayPrayer,
     displayAgility,
     displayReputation,
     gameData,
-    playerCoordinates } from "./data/gameData.js";
+    playerCoordinates, parseLevelData
+} from "./data/gameData.js";
 import { mapRender } from "./mapRender.js";
 import { QuestJournalUpdater } from "./QuestJournalUpdater.js";
 import { AdventureLog } from "./AdventureLog.js";
@@ -35,9 +37,12 @@ export async function loadSavedGame() {
             displayAgility,
             displayPollen
         );
-        updatePlayerPosition(gameData.playerCoordinates.x, gameData.playerCoordinates.y, playerCoordinates);
+        let loadedX = gameData.playerCoordinates.x;
+        let loadedY = gameData.playerCoordinates.y;
 
-        mapRender();
+        parseLevelData(gameData.currentLocation) // id
+
+        updatePlayerPosition(loadedX, loadedY);
 
         let journalUpdater = new QuestJournalUpdater();
         journalUpdater.loadSeenQuests(gameData.quests);
@@ -51,9 +56,12 @@ export async function loadSavedGame() {
     }
 }
 
-function updatePlayerPosition(x, y, playerCoordinates) {
-    playerCoordinates.x = x;
-    playerCoordinates.y = y;
+function updatePlayerPosition(loadedX, loadedY) {
+    gameData.playerCoordinates.x = loadedX;
+    gameData.playerCoordinates.y = loadedY;
+    playerCoordinates.x = gameData.playerCoordinates.x;
+    playerCoordinates.y = gameData.playerCoordinates.y;
+    mapRender();
 }
 
 function updatePlayerCharacteristics(displayMight, displayReputation, displayPrayer, displayAgility, displayPollen) {
