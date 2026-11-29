@@ -4,12 +4,22 @@ import {
     displayPrayer,
     displayAgility,
     displayReputation,
+    displayCurrentHealth,
+    displayCurrentMysticism,
     gameData,
-    playerCoordinates, parseLevelData
+    playerCoordinates,
+    displayMaxHealth,
+    displayMaxMysticism,
+    parseLevelData
 } from "./data/gameData.js";
 import { mapRender } from "./mapRender.js";
 import { QuestJournalUpdater } from "./QuestJournalUpdater.js";
 import { AdventureLog } from "./AdventureLog.js";
+import { updateCurrentLocationStatus } from "./data/levels/locationDataManager.js";
+import { updateCurrentActivatorStatus } from "./activatorHandler.js";
+import { updateCurrentTeleportStatus } from "./teleportHandler.js";
+import { updateCurrentTrapStatuses } from "./trapHandler.js";
+import { updateCurrentDoorStatus } from "./doorHandler.js";
 
 const adventureLogHandler = new AdventureLog();
 
@@ -37,6 +47,14 @@ export async function loadSavedGame() {
             displayAgility,
             displayPollen
         );
+        updatePlayerHealthAndMysticism();
+        updatePlayerCurrentHealthAndMysticism();
+        updateCurrentLocationStatus();
+        updateCurrentActivatorStatus();
+        updateCurrentTeleportStatus();
+        updateCurrentTrapStatuses();
+        updateCurrentDoorStatus();
+
         let loadedX = gameData.playerCoordinates.x;
         let loadedY = gameData.playerCoordinates.y;
 
@@ -70,4 +88,14 @@ function updatePlayerCharacteristics(displayMight, displayReputation, displayPra
     displayPrayer.textContent = gameData.playerCharacteristics.prayer;
     displayAgility.textContent = gameData.playerCharacteristics.agility;
     displayPollen.textContent = gameData.pollen;
+}
+
+function updatePlayerHealthAndMysticism() {
+    displayMaxHealth.textContent = gameData.health;
+    displayMaxMysticism.textContent = gameData.mysticism;
+}
+
+function updatePlayerCurrentHealthAndMysticism() {
+    displayCurrentHealth.textContent = gameData.currentHealth;
+    displayCurrentMysticism.textContent = gameData.currentMysticism;
 }

@@ -85,3 +85,28 @@ function hideTeleportBox() {
     teleportOptions.innerHTML = "";
     gameData.isEventActive = false;
 }
+
+// saving and loading activator states
+const SAVED_TELEPORT_FIELDS = ["id", "isPowered", "charges"];
+
+export function saveCurrentTeleportStatus() {
+    gameData.currentTeleportStatuses = teleportData.teleports.map(teleport => {
+        const state = {};
+        for (const key of SAVED_TELEPORT_FIELDS) {
+            state[key] = teleport[key];
+        }
+        return state;
+    })
+}
+
+export function updateCurrentTeleportStatus() {
+    const saved = gameData.currentTeleportStatuses;
+    if (!Array.isArray(saved)) return;
+
+    for (const savedState of saved) {
+        const def = teleportData.teleports.find(teleport => teleport.id === savedState.id);
+        if (def) {
+            Object.assign(def, savedState);
+        }
+    }
+}

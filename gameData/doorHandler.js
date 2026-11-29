@@ -5,6 +5,8 @@ import { ChangeStats } from "./ChangeStats.js";
 import { AdventureLog } from "./AdventureLog.js";
 import { canBashDoor, canPickLock } from "./locationHandler.js";
 
+let currentDoorData = doorData;
+
 const doorWindow = document.querySelector(".door-box");
 const doorDescription = document.querySelector(".door-description");
 const doorOptions = document.querySelector(".door-options");
@@ -21,7 +23,7 @@ export function accessDoor(x, y) {
     let status;
 
     if (!hasSeenEvent(doorId)) {
-        const door = doorData.doors.find(door => door.id === doorId);
+        const door = currentDoorData.doors.find(door => door.id === doorId);
 
         if (door.requirements) {
             return hasSpecialRequirements(door);
@@ -29,6 +31,7 @@ export function accessDoor(x, y) {
 
         const unlockButton = createActionButton("unlock");
         const bashButton = createActionButton("bash");
+        const leaveButton = createActionButton("leave");
 
         doorWindow.classList.remove("hidden");
         doorDescription.className = "event-text-color";
@@ -44,6 +47,7 @@ export function accessDoor(x, y) {
         if (door.isLocked) {
             unlockButton.classList.remove("hidden");
             bashButton.classList.remove("hidden");
+            leaveButton.classList.remove("hidden");
 
             unlockButton.onclick = () => {
                 let isUnlocked = canPickLock(gameData.playerCharacteristics.agility, door.isLocked);
@@ -78,6 +82,13 @@ export function accessDoor(x, y) {
                     return false;
                 }
             }
+
+            leaveButton.onclick = () => {
+                gameData.isEventActive = false;
+                doorWindow.classList.add("hidden");
+                doorDescription.textContent = "";
+                doorOptions.textContent = "";
+            }
         } else {
             resolveDoorEncounter(door, doorId, status, doorDescription, doorOptions, doorWindow, door.script);
         }
@@ -100,9 +111,21 @@ function createActionButton(type) {
     button.classList.add("door-button", "hidden", `${type}-button`);
     if (type === "unlock") {
         button.textContent = "Unlock";
-    } else {
+    }
+    if (type === "bash") {
         button.textContent = "Bash";
+    }
+    if (type === "leave") {
+        button.textContent = "Leave";
     }
     doorOptions.prepend(button);
     return button;
+}
+
+export function saveCurrentDoorStatus() {
+    gameData.currentDoorStatuses = currentDoorData;
+}
+
+export function updateCurrentDoorStatus() {
+    currentDoorData = gameData.currentDoorStatuses;
 }

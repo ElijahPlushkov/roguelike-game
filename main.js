@@ -7,11 +7,21 @@ const createWindow = () => {
         width: 1440,
         height: 800,
         webPreferences: {
-            preload: path.join(__dirname, 'preload.js')
-        }
+            preload: path.join(__dirname, 'preload.js'),
+            contextIsolation: true,
+            nodeIntegration: false,
+            sandbox: true
+        },
+
+        icon: path.join(
+            __dirname,
+            'gameData',
+            'assets',
+            'beetlejust-demo-icon.ico'
+        )
     })
 
-    win.loadFile('index.html');
+    win.loadFile(path.join(__dirname, 'index.html'));
 }
 
 app.whenReady().then(() => {
@@ -49,11 +59,14 @@ app.whenReady().then(() => {
             width: 1440,
             height: 800,
             webPreferences: {
-                preload: path.join(__dirname, 'preload.js')
+                preload: path.join(__dirname, 'preload.js'),
+                contextIsolation: true,
+                nodeIntegration: false,
+                sandbox: true
             }
         })
 
-        win.loadFile('death-screen.html');
+        win.loadFile(path.join(__dirname, 'death-screen.html'));
     });
 
     createWindow();

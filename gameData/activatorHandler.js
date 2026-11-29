@@ -112,3 +112,28 @@ export function isActivatorDetected(x, y, activatorId) {
     }
     return isDetected;
 }
+
+// saving and loading activator states
+const SAVED_ACTIVATOR_FIELDS = ["id", "isActive", "detected", "activate", "requirements"];
+
+export function saveCurrentActivatorStatus() {
+    gameData.currentActivatorStatuses = activatorData.activators.map(a => {
+        const state = {};
+        for (const key of SAVED_ACTIVATOR_FIELDS) {
+            state[key] = a[key];
+        }
+        return state;
+    });
+}
+
+export function updateCurrentActivatorStatus() {
+    const saved = gameData.currentActivatorStatuses;
+    if (!Array.isArray(saved)) return;
+
+    for (const savedState of saved) {
+        const def = activatorData.activators.find(a => a.id === savedState.id);
+        if (def) {
+            Object.assign(def, savedState);
+        }
+    }
+}

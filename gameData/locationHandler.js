@@ -1,5 +1,5 @@
 import { gameData, parseLevelData, dungeonWindow } from "./data/gameData.js";
-import { getLocation } from "./data/levels/locationsData.js";
+import { getLocation } from "./data/levels/locationDataManager.js";
 import { hasDiscoveredLocation, markLocationSeen } from "./helperFunctions.js";
 import { initCombat } from "./combatHandler.js";
 import { AdventureLog } from "./AdventureLog.js";
@@ -41,13 +41,13 @@ export function handleDungeonAccess(id, locationCoordinates) {
     noBtn.onclick = () => {
         gameData.isEventActive = false;
         dungeonWindow.classList.add("hidden");
+
         // control buttons before entering another dungeon
         yesBtn.classList.remove("hidden");
         fightGuardianBtn.classList.add("hidden");
         unlockBtn.classList.add("hidden");
     };
 
-    // TODO fix the bug with buttons
     let isGuardianDefeated = gameData.combatOutcomes.find(enemy => enemy.id === location.isGuarded.id);
 
     if (location.isGuarded && !isGuardianDefeated && location.isLocked) {

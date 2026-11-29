@@ -1,10 +1,16 @@
 import { mapRender } from "../mapRender.js";
 import { Player } from "../Player.js";
-import { getLocation } from './levels/locationsData.js';
+import { getLocation } from './levels/locationDataManager.js';
 import { StationaryEnemy } from "../StationaryEnemy.js";
 
 export const gameData = {
     playerCoordinates: {x: 0, y: 1},
+
+    currentLocationStatuses: {},
+    currentActivatorStatuses: [],
+    currentTeleportStatuses: [],
+    currentTrapStatuses: [],
+    currentDoorStatuses: [],
 
     currentLocation: "",
 
@@ -72,10 +78,10 @@ const displayCurrentHealth = document.querySelector(".current-health");
 displayCurrentHealth.textContent = player.getCurrentHealth();
 
 const displayMaxMysticism = document.querySelector(".max-mysticism");
-displayMaxMysticism.textContent = gameData.mysticism;
+displayMaxMysticism.textContent = player.getMysticism();
 
 const displayCurrentMysticism = document.querySelector(".current-mysticism");
-displayCurrentMysticism.textContent = gameData.currentMysticism;
+displayCurrentMysticism.textContent = player.getCurrentMysticism();
 
 const displayWillpower = document.querySelector(".current-willpower");
 displayWillpower.textContent = gameData.willpower;

@@ -8,7 +8,7 @@ export const prayerData = {
             "name": "Modus Domini",
             "requirement": 1, // prayer
             "effect": () => modusDomini(),
-            "cost": 20000000, // mysticism
+            "cost": 1, // mysticism
             "isCombat": false,
             "school": ""
         },

@@ -1,4 +1,4 @@
-export const trapData = {
+export let trapData = {
     "id": "chapter_1_traps",
     "traps": [
         //ant-colony

@@ -20,12 +20,37 @@
   "author": "Elijah Plushkov",
   "type": "commonjs",
   "main": "main.js",
+
   "scripts": {
     "start": "electron .",
-    "test": "beetle-run"
+    "test": "beetle-run",
+    "pack": "electron-builder --dir --win --x64",
+    "build": "electron-builder --win --x64",
+    "build:portable": "electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "com.elijahplushkov.beetlejust",
+    "productName": "Beetlejust",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "gameData/assets/beetlejust-demo-icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
   },
   "devDependencies": {
-    "electron": "^44.1.1"
+    "electron": "^44.1.1",
+    "electron-builder": "^26.18.0"
   },
   "dependencies": {
     "animejs": "^4.5.0"

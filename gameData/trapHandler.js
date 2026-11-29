@@ -11,8 +11,10 @@ const trapWindow = document.querySelector(".trap-box");
 const trapDescription = document.querySelector(".trap-description");
 const trapOptions = document.querySelector(".trap-options");
 
+let currentTrapData = trapData;
+
 export function initTrap(trapId, x, y) {
-    let trap = trapData.traps.find(trap => trapId === trap.id);
+    let trap = currentTrapData.traps.find(trap => trapId === trap.id);
 
     if (trap.active && !trap.detected) {
         applyEffect(trap.effect);
@@ -45,7 +47,6 @@ export function initTrap(trapId, x, y) {
             trapWindow.classList.add("hidden");
             trapDescription.textContent = "";
             trapOptions.textContent = "";
-            adventureLogHandler.appendSuccessfulMessage("You stay away from the trap.");
         }
     }
 }
@@ -65,7 +66,7 @@ function canDisarm(agility, disarm) {
 
 export function isTrapDetected(x, y, trapId) {
     let isDetected;
-    let trap = trapData.traps.find(trap => trapId === trap.id);
+    let trap = currentTrapData.traps.find(trap => trapId === trap.id);
     isDetected = trap.requirements.prayer <= player.prayer;
     if (isDetected) {
         if (!trap.active) {
@@ -111,4 +112,12 @@ function createActionButton(type) {
     }
     trapOptions.prepend(button);
     return button;
+}
+
+export function saveCurrentTrapStatuses() {
+    gameData.currentTrapStatuses = currentTrapData;
+}
+
+export function updateCurrentTrapStatuses() {
+    currentTrapData = gameData.currentTrapStatuses;
 }
