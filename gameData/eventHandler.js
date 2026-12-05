@@ -32,7 +32,6 @@ export function initEvent(eventId) {
 
         endEvent(eventId, "completed", eventDescription, eventOptions, eventWindow, "event");
         const reward = event.reward;
-        console.log(reward);
         let statChanger = new ChangeStats();
         statChanger.changeStats(reward);
         adventureLogHandler.appendEventResolutionMessage(reward);

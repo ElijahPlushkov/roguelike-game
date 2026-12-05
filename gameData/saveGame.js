@@ -1,10 +1,11 @@
-import {gameData, player} from "./data/gameData.js";
+import { gameData, player } from "./data/gameData.js";
 import { AdventureLog } from "./AdventureLog.js";
 import { saveCurrentLocationStatus } from "./data/levels/locationDataManager.js";
 import { saveCurrentActivatorStatus } from "./activatorHandler.js";
 import { saveCurrentTeleportStatus } from "./teleportHandler.js";
 import { saveCurrentTrapStatuses } from "./trapHandler.js";
 import { saveCurrentDoorStatus } from "./doorHandler.js";
+import { saveCurrentSpecialEventStatus } from "./specialEventsHandler.js";
 
 const adventureLogHandler = new AdventureLog();
 
@@ -22,6 +23,7 @@ export async function saveGame() {
         saveCurrentDoorStatus();
         saveHealthAndMysticism();
         saveCurrentHealthAndMysticism();
+        saveCurrentSpecialEventStatus();
         await window.api.saveGame(gameData);
         adventureLogHandler.appendSuccessfulMessage("Game saved.");
     } catch (err) {

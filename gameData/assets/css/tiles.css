@@ -87,9 +87,10 @@
 }
 
 .player {
-    background-color: var(--player-tile);
+    /*background-color: var(--player-tile);*/
     filter: brightness(1);
     z-index: -1;
+    background-image: url("../tileImages/player-tile.png");
 }
 
 .camp {

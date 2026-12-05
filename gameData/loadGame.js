@@ -20,6 +20,7 @@ import { updateCurrentActivatorStatus } from "./activatorHandler.js";
 import { updateCurrentTeleportStatus } from "./teleportHandler.js";
 import { updateCurrentTrapStatuses } from "./trapHandler.js";
 import { updateCurrentDoorStatus } from "./doorHandler.js";
+import { updateCurrentSpecialEventStatus } from "./specialEventsHandler.js";
 
 const adventureLogHandler = new AdventureLog();
 
@@ -47,14 +48,14 @@ export async function loadSavedGame() {
             displayAgility,
             displayPollen
         );
-        updatePlayerHealthAndMysticism();
-        updatePlayerCurrentHealthAndMysticism();
         updateCurrentLocationStatus();
         updateCurrentActivatorStatus();
         updateCurrentTeleportStatus();
         updateCurrentTrapStatuses();
         updateCurrentDoorStatus();
-
+        updatePlayerHealthAndMysticism();
+        updatePlayerCurrentHealthAndMysticism();
+        updateCurrentSpecialEventStatus();
         let loadedX = gameData.playerCoordinates.x;
         let loadedY = gameData.playerCoordinates.y;
 

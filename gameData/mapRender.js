@@ -50,7 +50,7 @@ function drawTiles(tile, x, y, tileType) {
 
     if (x === playerCoordinates.x && y === playerCoordinates.y) {
         tile.classList.add("player");
-        tile.textContent = "Ж";
+        // tile.textContent = "Ж";
         tile.dataset.type = "player";
     } else {
         switch (tileType) {

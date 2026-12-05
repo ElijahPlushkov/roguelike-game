@@ -16,10 +16,6 @@ export function hasSpecialRequirements(event) {
         if (condition.dialogueOutcome) {
             const dialogue = gameData.dialogueOutcomes.find(dialogue => dialogue.id === condition.id);
             return dialogue ? dialogue.outcome === condition.dialogueOutcome : false;
-            // const dialogueOutcome = gameData.dialogueOutcomes.find(
-            //     outcome => outcome.dialogue === condition.id
-            // );
-            // return dialogueOutcome ? condition.dialogueOutcome === dialogueOutcome.outcome : false;
         }
 
         if (condition.activatorStatus) {
@@ -62,7 +58,7 @@ export function endEvent(id, status, description, options, activeWindow, eventTy
     initCollectionQuests();
 }
 
-function updateGameProgress(id, finalState, eventType) {
+export function updateGameProgress(id, finalState, eventType) {
     if (eventType === "dialogue") {
         let dialogue = gameData.dialogueOutcomes.find(dialogue => dialogue.id === id);
         if (dialogue) {
@@ -75,7 +71,6 @@ function updateGameProgress(id, finalState, eventType) {
                 outcome: finalState
             })
         }
-        console.log(gameData.dialogueOutcomes);
     }
     if (eventType === "combat") {
         let enemy = gameData.combatOutcomes.find(enemy => enemy.id === id);
@@ -89,7 +84,6 @@ function updateGameProgress(id, finalState, eventType) {
                 outcome: finalState
             })
         }
-        console.log(gameData.combatOutcomes);
     }
     if (eventType === "event") {
         let event = gameData.eventOutcomes.find(event => event.id === id);
@@ -99,6 +93,19 @@ function updateGameProgress(id, finalState, eventType) {
             }
         } else {
             gameData.eventOutcomes.push({
+                id: id,
+                outcome: finalState
+            });
+        }
+    }
+    if (eventType === "specialEvent") {
+        let event = gameData.specialEventOutcomes.find(event => event.id === id);
+        if (event) {
+            if (event.outcome !== finalState) {
+                event.outcome = finalState;
+            }
+        } else {
+            gameData.specialEventOutcomes.push({
                 id: id,
                 outcome: finalState
             });
@@ -143,7 +150,6 @@ function updateGameProgress(id, finalState, eventType) {
             })
         }
     }
-    console.log(gameData.activatorStatuses);
 }
 
 export function findDialogue(id) {
@@ -161,7 +167,6 @@ export function hasSeenEvent(id) {
 
 export function markEventSeen(id) {
     gameData.seenEvents.push(id);
-    console.log(gameData.seenEvents);
 }
 
 export function markLocationSeen(info) {
@@ -169,7 +174,6 @@ export function markLocationSeen(info) {
     let location = gameData.locations.find(location => location.id === locationId);
     if (!location) {
         gameData.locations.push(info);
-        console.log(gameData.locations);
     }
 }
 

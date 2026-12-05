@@ -11,6 +11,7 @@ export const gameData = {
     currentTeleportStatuses: [],
     currentTrapStatuses: [],
     currentDoorStatuses: [],
+    currentSpecialEventStatuses: [],
 
     currentLocation: "",
 
@@ -46,6 +47,7 @@ export const gameData = {
     quests: [],
     locations: [],
     eventOutcomes: [],
+    specialEventOutcomes: [],
     dialogueOutcomes: [],
     combatOutcomes: [],
     doorOutcomes: [],
