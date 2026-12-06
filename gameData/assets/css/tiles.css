@@ -65,6 +65,11 @@
 }
 
 .npc {
+    /*background-color: var(--npc-tile);*/
+    background-image: url("../tileImages/npc-tile.png");
+}
+
+.chlorophius-cellium {
     background-color: var(--npc-tile);
 }
 
@@ -88,7 +93,7 @@
 
 .player {
     /*background-color: var(--player-tile);*/
-    filter: brightness(1);
+    /*filter: brightness(0.5);*/
     z-index: -1;
     background-image: url("../tileImages/player-tile.png");
 }
@@ -118,6 +123,10 @@
 
 .trap {
     background-color: var(--rejection-text-color);
+}
+
+.wormway {
+    background-color: var(--door-tile);
 }
 
 .uncharged-teleport {

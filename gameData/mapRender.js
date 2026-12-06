@@ -91,7 +91,7 @@ function drawTiles(tile, x, y, tileType) {
                 break;
             case "c":
                 tile.classList.add("npc");
-                tile.textContent = "c";
+                // tile.textContent = "c";
                 tile.dataset.type = "npc";
                 tile.dataset.walkable = true;
                 break;
@@ -184,7 +184,7 @@ function drawTiles(tile, x, y, tileType) {
                 tile.dataset.walkable = true;
                 break;
             case "ʘ":
-                tile.classList.add("npc");
+                tile.classList.add("chlorophius-cellium");
                 tile.textContent = "ʘ";
                 tile.dataset.type = "chlorophius cellium";
                 tile.dataset.walkable = true;
@@ -196,7 +196,7 @@ function drawTiles(tile, x, y, tileType) {
                 tile.dataset.walkable = true;
                 break;
             case "Đ":
-                tile.classList.add("dungeon-door");
+                tile.classList.add("wormway");
                 tile.textContent = "Đ";
                 tile.dataset.type = "wormway";
                 tile.dataset.walkable = true;

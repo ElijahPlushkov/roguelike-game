@@ -11,6 +11,7 @@ export const gameData = {
     currentTeleportStatuses: [],
     currentTrapStatuses: [],
     currentDoorStatuses: [],
+    currentNpcStatuses: [],
     currentSpecialEventStatuses: [],
 
     currentLocation: "",

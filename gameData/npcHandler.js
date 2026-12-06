@@ -1,7 +1,7 @@
 import { gameData } from "./data/gameData.js";
 import { initDialogue } from "./dialogueHandler.js";
 import { initCombat } from "./combatHandler.js";
-import { getNpc } from "./data/npcData/npcDataManager.js";
+import { getNpc, npcRegistry } from "./data/npcData/npcDataManager.js";
 import { changeTileType } from "./mapHandler.js";
 
 export const npcBox = document.querySelector(".npc-box");
@@ -26,8 +26,6 @@ export function initNpc(id, coordinates) {
         gameData.isEventActive = false;
         return;
     }
-
-    console.log(gameData.npcs);
 
     npcBox.classList.toggle("hidden");
 
@@ -96,4 +94,14 @@ export function registerNpcDeath(npcId) {
     let npc = getNpc(npcId);
     changeTileType(npc.coordinates.x, npc.coordinates.y, ".");
     npc.isAlive = false;
+}
+
+export function saveCurrentNpcStatus() {
+    gameData.currentNpcStatuses = npcRegistry;
+}
+
+export function updateCurrentNpcStatus() {
+    for (let [id, npc] of Object.entries(gameData.currentNpcStatuses)) {
+        npcRegistry[id] = npc;
+    }
 }

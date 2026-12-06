@@ -6,6 +6,7 @@ import { saveCurrentTeleportStatus } from "./teleportHandler.js";
 import { saveCurrentTrapStatuses } from "./trapHandler.js";
 import { saveCurrentDoorStatus } from "./doorHandler.js";
 import { saveCurrentSpecialEventStatus } from "./specialEventsHandler.js";
+import {saveCurrentNpcStatus} from "./npcHandler.js";
 
 const adventureLogHandler = new AdventureLog();
 
@@ -21,6 +22,7 @@ export async function saveGame() {
         saveCurrentTeleportStatus();
         saveCurrentTrapStatuses();
         saveCurrentDoorStatus();
+        saveCurrentNpcStatus();
         saveHealthAndMysticism();
         saveCurrentHealthAndMysticism();
         saveCurrentSpecialEventStatus();

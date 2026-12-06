@@ -8,7 +8,7 @@ import { npcData as muaRanuAntQueen } from "./mua-ranu-ant-queen.js";
 import { npcData as antColonyTrader } from "./ant-colony-trader.js"
 import { npcData as cindelGuattaFirstKingdomSiteHunter } from "./cindel-guatta-first-kingdom-site-hunter.js"
 
-const npcRegistry = {
+export const npcRegistry = {
     "heildin-wise-spider": heildinWiseSpider,
     "ant-col-agim-sa": antColAgimSa,
     "jaemah-roseborn-ladybug": jaemahRosebornLadybug,
