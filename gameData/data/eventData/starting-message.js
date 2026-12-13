@@ -8,6 +8,6 @@ export const eventData = {
         "id": "new-old-home",
         "state": "reached-chyceen-borderlands"
     },
-    "event": "Movement: WASD. \nJournal: J. \nInventory: I. \nMagic book: M. \nLorebook: L. \nSneak: S. \nRest: R. \nCheck your journal to learn more about your objectives.",
+    "event": "Movement: WASD. \nYour spells are noted in the Prayer Book. \nCheck your Journal to learn more about your objectives.",
     "reward": {}
 }

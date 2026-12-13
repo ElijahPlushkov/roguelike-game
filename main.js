@@ -19,7 +19,9 @@ const createWindow = () => {
             'assets',
             'beetlejust-demo-icon.ico'
         )
-    })
+    });
+
+    win.setMenuBarVisibility(false);
 
     win.loadFile(path.join(__dirname, 'index.html'));
 }
@@ -78,4 +80,8 @@ app.whenReady().then(() => {
 
 app.on('window-all-closed', () => {
     if (process.platform !== 'darwin') app.quit();
+});
+
+ipcMain.on('quit-game', () => {
+    app.quit();
 });

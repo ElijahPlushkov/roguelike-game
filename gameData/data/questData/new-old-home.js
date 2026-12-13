@@ -5,7 +5,7 @@ export const questData = {
     "states": [
         {
             "id": "reached-chyceen-borderlands",
-            "description": "You have arrived in Chyceen Borderlands. Follow the main road to reach Chyceen Heartland."
+            "description": "Restore Tempest, an ancient keep in the Chyceen Heartlands."
         }
     ]
 }

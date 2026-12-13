@@ -21,11 +21,11 @@ import { updateCurrentTeleportStatus } from "./teleportHandler.js";
 import { updateCurrentTrapStatuses } from "./trapHandler.js";
 import { updateCurrentDoorStatus } from "./doorHandler.js";
 import { updateCurrentSpecialEventStatus } from "./specialEventsHandler.js";
-import {updateCurrentNpcStatus} from "./npcHandler.js";
+import { updateCurrentNpcStatus } from "./npcHandler.js";
 
 const adventureLogHandler = new AdventureLog();
 
-export async function loadSavedGame() {
+export async function loadGame() {
     if (gameData.isEventActive) {
         adventureLogHandler.appendFailMessage("Cannot load now.");
         return;

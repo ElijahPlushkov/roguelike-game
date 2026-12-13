@@ -8,9 +8,9 @@ import {
 } from "./data/gameData.js";
 
 export class ChangeAttributes {
-    HEALTH_MODIFIER = 2;
-    MYSTICISM_MODIFIER = 1;
-    WILLPOWER_MODIFIER = 0.5;
+    // HEALTH_MODIFIER = 2;
+    // MYSTICISM_MODIFIER = 1;
+    // WILLPOWER_MODIFIER = 0.5;
 
     changeAttributes(stat) {
         if (stat === "pollen" || stat === "reputation") {
@@ -24,45 +24,50 @@ export class ChangeAttributes {
         }
         if (stat === "might") {
             if (player.getCurrentHealth() === player.getHealth()) {
-                gameData.health = this.changeHealth();
-                player.setHealth(gameData.health);
+                player.setHealth(player.health += this.changeHealth());
+                gameData.health = player.getHealth();
                 player.setCurrentHealth(player.getHealth());
+
+                console.log(player.HEALTH_MODIFIER);
+                console.log(this.changeHealth())
+                console.log(player.health)
             } else {
-                gameData.health = this.changeHealth();
-                player.setHealth(gameData.health);
+                player.setHealth(player.health += this.changeHealth());
+                gameData.health = player.getHealth();
             }
         }
         if (stat === "prayer") {
             if (player.getCurrentMysticism() === player.getMysticism()) {
-                gameData.mysticism = this.changeMysticism();
-                player.setMysticism(gameData.mysticism);
+                player.setMysticism(player.mysticism += this.changeMysticism());
+                gameData.mysticism = player.getMysticism();
                 player.setCurrentMysticism(player.getMysticism());
             } else {
-                gameData.mysticism = this.changeMysticism();
-                player.setMysticism(gameData.mysticism);
+                player.setMysticism(player.mysticism += this.changeMysticism());
+                gameData.mysticism = player.getMysticism();
             }
 
-            gameData.willpower = this.changeWillpower();
-            player.setWillpower(gameData.willpower);
-            gameData.spellChance = this.changeSpellChance();
-            player.setSpellChance(gameData.spellChance);
+            player.setWillpower(gameData.willpower += this.changeWillpower());
+            gameData.willpower = player.getWillpower();
+
+            player.setSpellChance(this.changeSpellChance());
+            gameData.spellChance = player.getSpellChance();
         }
         this.updateDomAttributes();
     }
 
     changeHealth() {
         let might = player.getMight();
-        return player.BASE_HEALTH + (might + Math.floor(might * this.HEALTH_MODIFIER));
+        return might + Math.floor(might * player.HEALTH_MODIFIER);
     }
 
     changeMysticism() {
         let prayer = player.getPrayer();
-        return player.BASE_MYSTICISM + (prayer + Math.floor(prayer * this.MYSTICISM_MODIFIER));
+        return prayer + Math.floor(prayer * player.MYSTICISM_MODIFIER);
     }
 
     changeWillpower() {
         let prayer = player.getPrayer();
-        return player.BASE_WILLPOWER + (prayer + Math.floor(prayer * this.WILLPOWER_MODIFIER));
+        return prayer + Math.floor(prayer * player.WILLPOWER_MODIFIER);
     }
 
     changeAccuracy() {

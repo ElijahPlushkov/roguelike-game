@@ -35,8 +35,8 @@ export const locationData = {
     ],
     "player": {
         "type": "player",
-        "x": 6,
-        "y": 8
+        "x": 0,
+        "y": 0
     },
     "tileData": {
         "npcs": [],

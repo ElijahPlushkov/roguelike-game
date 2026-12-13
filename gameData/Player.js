@@ -10,7 +10,7 @@ export class Player {
     BASE_MYSTICISM = 20;
     BASE_WILLPOWER = 1;
 
-    HEALTH_MODIFIER = 2;
+    HEALTH_MODIFIER = 1.5;
     MYSTICISM_MODIFIER = 1;
     WILLPOWER_MODIFIER = 0.5;
 

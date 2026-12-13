@@ -10,7 +10,7 @@ import { accessDoor } from "./doorHandler.js";
 import { initNpc } from "./npcHandler.js";
 import { hasSeenEvent, markEventSeen } from "./helperFunctions.js";
 import { saveGame } from "./saveGame.js";
-import { loadSavedGame } from "./loadGame.js";
+import { loadGame } from "./loadGame.js";
 import { QuestJournalUpdater } from "./QuestJournalUpdater.js";
 import { handleDeath } from "./deathHandler.js";
 import { handleDungeonAccess, exitDungeon } from "./locationHandler.js";
@@ -283,7 +283,14 @@ const saveGameButton = document.getElementById("saveGame");
 saveGameButton.addEventListener("click", saveGame);
 
 const loadGameButton = document.getElementById("loadGame");
-loadGameButton.addEventListener("click", loadSavedGame);
+loadGameButton.addEventListener("click", loadGame);
+
+const quitGameButton = document.getElementById("quitGame");
+quitGameButton.addEventListener("click", quitGame);
+
+function quitGame() {
+    window.api.quitGame();
+}
 
 // quest journal
 const questJournal = document.getElementById("questJournal");
