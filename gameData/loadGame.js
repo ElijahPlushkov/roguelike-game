@@ -10,7 +10,7 @@ import {
     playerCoordinates,
     displayMaxHealth,
     displayMaxMysticism,
-    parseLevelData
+    parseLevelData, levelName
 } from "./data/gameData.js";
 import { mapRender } from "./mapRender.js";
 import { QuestJournalUpdater } from "./QuestJournalUpdater.js";
@@ -24,6 +24,7 @@ import { updateCurrentSpecialEventStatus } from "./specialEventsHandler.js";
 import { updateCurrentNpcStatus } from "./npcHandler.js";
 
 const adventureLogHandler = new AdventureLog();
+let locationName = document.querySelector(".location-name");
 
 export async function loadGame() {
     if (gameData.isEventActive) {
@@ -39,8 +40,6 @@ export async function loadGame() {
         }
 
         Object.assign(gameData, payload.data);
-
-        console.log("Game successfully loaded:", gameData);
 
         updatePlayerCharacteristics(
             displayMight,
@@ -62,6 +61,7 @@ export async function loadGame() {
         let loadedY = gameData.playerCoordinates.y;
 
         parseLevelData(gameData.currentLocation) // id
+        locationName.textContent = levelName;
 
         updatePlayerPosition(loadedX, loadedY);
 
@@ -71,6 +71,7 @@ export async function loadGame() {
         adventureLogHandler.clearAdventureLog();
         adventureLogHandler.appendSuccessfulMessage("Game loaded.");
 
+        console.log("Game successfully loaded:", gameData);
     } catch (error) {
         console.log("Failed to load game:", error);
         adventureLogHandler.appendFailMessage("Load failed.");

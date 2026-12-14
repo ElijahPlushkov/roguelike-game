@@ -3,7 +3,7 @@ export const doorData = {
     "doors": [
         // spider liar
         {
-            "id": "spider-liar-door-1",
+            "id": "spider-lair-door-1",
             "type": "door",
             "tileType": "door",
             "isLocked": "",
@@ -13,7 +13,7 @@ export const doorData = {
         },
 
         {
-            "id": "spider-liar-door-2",
+            "id": "spider-lair-door-2",
             "type": "door",
             "tileType": "door",
             "isLocked": "",
@@ -22,7 +22,7 @@ export const doorData = {
             "reward": {}
         },
         {
-            "id": "spider-liar-door-3",
+            "id": "spider-lair-door-3",
             "type": "door",
             "tileType": "door",
             "isLocked": "3",

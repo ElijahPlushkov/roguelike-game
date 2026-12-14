@@ -8,9 +8,6 @@ import {
 } from "./data/gameData.js";
 
 export class ChangeAttributes {
-    // HEALTH_MODIFIER = 2;
-    // MYSTICISM_MODIFIER = 1;
-    // WILLPOWER_MODIFIER = 0.5;
 
     changeAttributes(stat) {
         if (stat === "pollen" || stat === "reputation") {
@@ -27,10 +24,6 @@ export class ChangeAttributes {
                 player.setHealth(player.health += this.changeHealth());
                 gameData.health = player.getHealth();
                 player.setCurrentHealth(player.getHealth());
-
-                console.log(player.HEALTH_MODIFIER);
-                console.log(this.changeHealth())
-                console.log(player.health)
             } else {
                 player.setHealth(player.health += this.changeHealth());
                 gameData.health = player.getHealth();

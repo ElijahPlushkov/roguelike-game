@@ -54,7 +54,7 @@ export const locationData = {
         "locations": [
             {
                 "type": "location",
-                "id": "spider-liar",
+                "id": "spider-lair",
                 "x": 12,
                 "y": 2
             },

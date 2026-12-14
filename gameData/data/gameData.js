@@ -1,7 +1,7 @@
 import { mapRender } from "../mapRender.js";
-import { Player } from "../Player.js";
 import { getLocation } from './levels/locationDataManager.js';
 import { StationaryEnemy } from "../StationaryEnemy.js";
+import {initializePlayer} from "../playerInitialization.js";
 
 export const gameData = {
     playerCoordinates: {x: 0, y: 1},
@@ -59,20 +59,17 @@ export const gameData = {
     isEventActive: false
 };
 
-export let player = new Player(
-        gameData.playerCharacteristics.might,
-        gameData.playerCharacteristics.reputation,
-        gameData.playerCharacteristics.prayer,
-        gameData.playerCharacteristics.agility,
-        gameData.pollen,
-        gameData.prayers,
-        gameData.weapon,
-        gameData.armor,
-        gameData.shield,
-        gameData.rangedWeapon,
-        gameData.ammunition
-);
-
+export let player = initializePlayer(gameData.playerCharacteristics.might,
+    gameData.playerCharacteristics.reputation,
+    gameData.playerCharacteristics.prayer,
+    gameData.playerCharacteristics.agility,
+    gameData.pollen,
+    gameData.prayers,
+    gameData.weapon,
+    gameData.armor,
+    gameData.shield,
+    gameData.rangedWeapon,
+    gameData.ammunition);
 
 const displayMaxHealth = document.querySelector(".max-health");
 displayMaxHealth.textContent = player.getHealth();
@@ -137,7 +134,7 @@ let levelData = {};
 
 let levelId = "";
 
-let chapterName = "";
+let levelName = "";
 
 let map = [];
 
@@ -152,7 +149,7 @@ export function parseLevelData(id, spawnPosition) {
     let level = getLocation(id);
 
     levelData = level;
-    chapterName = level.name;
+    levelName = level.name;
     levelId = level.id;
     map = level.tilemap;
     sections = level.sections || [];
@@ -166,7 +163,7 @@ export function parseLevelData(id, spawnPosition) {
     gameData.currentLocation = levelId;
 }
 
-export { levelData, levelId, chapterName, map, sections, playerCoordinates, stationaryEnemies };
+export { levelData, levelId, levelName, map, sections, playerCoordinates, stationaryEnemies };
 
 function createStationaryEnemies() {
     const stationaryEnemies = levelData.tileData.enemies.filter(enemy => enemy.enemyType === "stationary");

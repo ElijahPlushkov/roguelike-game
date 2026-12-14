@@ -6,7 +6,7 @@ import { gameData } from "../gameData.js";
 
 const locationRegistry = {
     "chyceen-borderlands": chyceenBorderlands,
-    "spider-liar": spiderLair,
+    "spider-lair": spiderLair,
     "ant-colony": antColony,
     "first-kingdom-site": firstKingdomSite
 };
@@ -25,6 +25,7 @@ export function saveCurrentLocationStatus() {
 }
 
 export function updateCurrentLocationStatus() {
+    console.log(locationRegistry);
     for (let [id, location] of Object.entries(gameData.currentLocationStatuses)) {
         locationRegistry[id] = location;
     }

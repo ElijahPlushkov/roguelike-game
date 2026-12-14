@@ -139,19 +139,19 @@ export const locationData = {
                 "x": 17,
                 "y": 7,
                 "type": "door",
-                "id": "spider-liar-door-1"
+                "id": "spider-lair-door-1"
             },
             {
                 "x": 24,
                 "y": 7,
                 "type": "door",
-                "id": "spider-liar-door-2"
+                "id": "spider-lair-door-2"
             },
             {
                 "x": 19,
                 "y": 9,
                 "type": "door",
-                "id": "spider-liar-door-3"
+                "id": "spider-lair-door-3"
             }
         ],
         "npcs": [
