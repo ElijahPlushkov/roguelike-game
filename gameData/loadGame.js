@@ -78,6 +78,8 @@ export async function loadGame() {
     }
 }
 
+document.addEventListener("loadGameFromMenu", loadGame);
+
 function updatePlayerPosition(loadedX, loadedY) {
     gameData.playerCoordinates.x = loadedX;
     gameData.playerCoordinates.y = loadedY;

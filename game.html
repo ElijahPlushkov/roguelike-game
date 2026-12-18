@@ -7,11 +7,31 @@
 </head>
 
 <body>
-<div class="container-flex-center">
+<section id="mainMenu" class="main-menu-container">
+    <div class="game-title">Beetlejust</div>
+
+    <a id="newGameMenu" class="main-menu__button">
+        New Game
+    </a>
+
+    <div id="loadGameMenu" class="main-menu__button">
+        Load Game
+    </div>
+
+    <div class="main-menu__button">
+        Lorebook
+    </div>
+
+    <div id="quitGameMenu" class="main-menu__button">
+        Quit
+    </div>
+</section>
+
+<div id="gameView" class="container-flex-center hidden">
     <div class="game-interface">
 
         <section class="game-menu">
-<!--            <div class="game-menu-item"><a class="game-menu-link game-menu-link_ingame" href="index.html">[Menu]</a></div>-->
+            <div class="game-menu-item" id="menu">[Menu]</div>
             <div class="game-menu-item" id="saveGame">[Save]</div>
             <div class="game-menu-item" id="loadGame">[Load]</div>
             <div class="game-menu-item" id="quitGame">[Quit]</div>
@@ -253,6 +273,7 @@
 </div>
     <script type="module" src="renderer.js"></script>
     <script type="module" src="gameData/mainHandler.js"></script>
+    <script type="module" src="gameData/mainMenuHandler.js"></script>
 </body>
 
 </html>

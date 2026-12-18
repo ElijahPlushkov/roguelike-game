@@ -33,7 +33,7 @@ const adventureLogHandler = new AdventureLog();
 const journalUpdater = new QuestJournalUpdater();
 const prayerBookUpdater = new PrayerBook();
 
-document.addEventListener("DOMContentLoaded", () => {
+export function initializeGame() {
     parseLevelData("chyceen-borderlands");
 
     // displaying prayers in the prayer book
@@ -46,11 +46,10 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    if (levelId === "chyceen-borderlands") {
-        initEvent("starting-message");
-        markEventSeen("starting-message");
-    }
+    initializeMovement();
+}
 
+function initializeMovement() {
     //movement
     document.addEventListener("keydown", (e) => {
         checkDeathConditions();
@@ -119,7 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
     });
-});
+}
 
 function  findAllEvents() {
     return [
