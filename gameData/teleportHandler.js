@@ -76,7 +76,7 @@ function createActionButton(type) {
     } else {
         button.textContent = "Leave.";
     }
-    teleportOptions.prepend(button);
+    teleportOptions.append(button);
     return button;
 }
 

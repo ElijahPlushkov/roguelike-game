@@ -5,7 +5,8 @@ export class ChangeStats {
     changeStats(reward) {
         for (const [key, value] of Object.entries(reward)) {
             if (key === "pollen") {
-                gameData.pollen += value;
+                player.setPollen(player.getPollen() + value);
+                gameData.pollen = player.getPollen();
             } else {
                 gameData.playerCharacteristics[key] += value;
             }
@@ -17,7 +18,7 @@ export class ChangeStats {
 
     updateDomStats(key) {
         if (key === "pollen") {
-            displayPollen.textContent = gameData.pollen;
+            displayPollen.textContent = player.getPollen();
         } else {
             const displayCharacteristic = document.querySelector(`.${key}-stat-value`);
             if (displayCharacteristic) {

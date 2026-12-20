@@ -10,7 +10,7 @@ import {
     playerCoordinates,
     displayMaxHealth,
     displayMaxMysticism,
-    parseLevelData, levelName
+    parseLevelData
 } from "./data/gameData.js";
 import { mapRender } from "./mapRender.js";
 import { QuestJournalUpdater } from "./QuestJournalUpdater.js";
@@ -24,7 +24,6 @@ import { updateCurrentSpecialEventStatus } from "./specialEventsHandler.js";
 import { updateCurrentNpcStatus } from "./npcHandler.js";
 
 const adventureLogHandler = new AdventureLog();
-let locationName = document.querySelector(".location-name");
 
 export async function loadGame() {
     if (gameData.isEventActive) {
@@ -61,7 +60,6 @@ export async function loadGame() {
         let loadedY = gameData.playerCoordinates.y;
 
         parseLevelData(gameData.currentLocation) // id
-        locationName.textContent = levelName;
 
         updatePlayerPosition(loadedX, loadedY);
 

@@ -1,7 +1,7 @@
 import {loadGame} from "./loadGame.js";
 import {initEvent} from "./eventHandler.js";
 import {markEventSeen} from "./helperFunctions.js";
-import {initializeGame} from "./mainHandler.js";
+import {initializeGame, initializeMovement} from "./mainHandler.js";
 
 const newGameMenu = document.getElementById("newGameMenu");
 const loadGameButtonMenu = document.getElementById("loadGameMenu");
@@ -43,6 +43,7 @@ async function loadGameMenu() {
     mainMenu.classList.add("hidden");
     gameView.classList.remove("hidden");
     await loadGame();
+    initializeMovement();
 }
 
 function quitGame() {

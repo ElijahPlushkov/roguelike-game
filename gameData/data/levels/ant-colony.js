@@ -31,7 +31,8 @@ export const locationData = {
             {
                 "type": "locationExit",
                 "x": 11,
-                "y": 0
+                "y": 0,
+                "exitTo": "chyceen-borderlands"
             }
         ],
         "traps": [

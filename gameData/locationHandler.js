@@ -4,8 +4,6 @@ import { hasDiscoveredLocation, markLocationSeen } from "./helperFunctions.js";
 import { initCombat } from "./combatHandler.js";
 import { AdventureLog } from "./AdventureLog.js";
 
-let locationName = document.querySelector(".location-name");
-
 let adventureLogHandler = new AdventureLog();
 
 let dungeonDescription = dungeonWindow.querySelector(".dungeon-description");
@@ -35,7 +33,6 @@ export function handleDungeonAccess(id, locationCoordinates) {
         gameData.isEventActive = false;
         dungeonWindow.classList.add("hidden");
         loadDungeon(id);
-        locationName.textContent = location.name;
     };
 
     noBtn.onclick = () => {
@@ -72,7 +69,7 @@ export function loadDungeon(id) {
 }
 
 export function exitDungeon(id, spawnPosition) {
-    locationName.textContent = "Chyceen Borderlands";
+    // locationName.textContent = "Chyceen Borderlands";
     parseLevelData(id, spawnPosition);
 }
 

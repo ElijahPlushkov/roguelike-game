@@ -35,7 +35,7 @@ export function initTrap(trapId, x, y) {
                 trap.active = false;
                 changeTileType(x, y, ".");
                 resolveTrapEncounter(trap, trapId, "disarmed", trapDescription, trapOptions, trapWindow);
-                adventureLogHandler.appendSuccessfulMessage("You disarmed the trap. You gained " + trap.reward.pollen + " pollen.");
+                adventureLogHandler.appendSuccessfulMessage("You disarmed the trap. You gained " + trap.reward.pollen + " pollen grains.");
             } else {
                 applyEffect(trap.effect);
                 adventureLogHandler.appendFailMessage("You fail to disarm the trap.");
@@ -110,7 +110,7 @@ function createActionButton(type) {
     } else {
         button.textContent = "Disarm";
     }
-    trapOptions.prepend(button);
+    trapOptions.append(button);
     return button;
 }
 

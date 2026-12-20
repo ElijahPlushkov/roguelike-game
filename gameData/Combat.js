@@ -469,14 +469,12 @@ export class Combat {
     }
 
     decreaseEnemyHealth(damageDealt) {
-        console.log("player deals: " + damageDealt);
         this.enemy.health = this.enemy.health - damageDealt;
         let enemyCurrentHealth = document.querySelector(".enemy-current-health");
         enemyCurrentHealth.textContent = this.enemy.health;
     }
 
     decreasePlayerHealth(damageDealt) {
-        console.log("enemy deals: " + damageDealt);
         this.player.setCurrentHealth(this.player.getCurrentHealth() - damageDealt);
         gameData.currentHealth = this.player.currentHealth;
         displayCurrentHealth.textContent = this.player.currentHealth;
@@ -525,8 +523,8 @@ export class Combat {
             pollenChange = Math.floor(Math.random() * (80 - 60 + 1)) + 60;
         }
 
-        displayPollen.textContent = gameData.pollen += pollenChange;
         this.statChanger.changeStats({[charKey]: increase });
+        this.statChanger.changeStats({"pollen": pollenChange});
         this.adventureLogHandler.appendCombatResolutionMessage(charKey, increase, pollenChange, race);
     }
 }

@@ -73,7 +73,8 @@ export const locationData = {
             {
                 "type": "locationExit",
                 "x": 34,
-                "y": 3
+                "y": 3,
+                "exitTo": "chyceen-borderlands"
             }
         ],
         "npcs": [

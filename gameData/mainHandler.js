@@ -20,9 +20,7 @@ import { displayStaticEvent, removeStaticEvent } from "./staticEventsHandler.js"
 import { initActivator, isActivatorDetected } from "./activatorHandler.js";
 import { initTeleport } from "./teleportHandler.js";
 import { PrayerBook } from "./PrayerBook.js";
-
-let spawnPosition;
-let spawnChapter;
+import { initAltar } from "./altarHandler.js";
 
 export let previousCoordinates = {
     x: 0,
@@ -49,7 +47,7 @@ export function initializeGame() {
     initializeMovement();
 }
 
-function initializeMovement() {
+export function initializeMovement() {
     //movement
     document.addEventListener("keydown", (e) => {
         checkDeathConditions();
@@ -131,7 +129,8 @@ function  findAllEvents() {
         ...(levelData.tileData.traps || []),
         ...(levelData.tileData.staticEvents || []),
         ...(levelData.tileData.activators || []),
-        ...(levelData.tileData.teleports || [])
+        ...(levelData.tileData.teleports || []),
+        ...(levelData.tileData.altars || [])
     ]
 }
 
@@ -159,6 +158,9 @@ function scanSurroundingsForDangers(x, y) {
 }
 
 function checkForAnyEvent(x, y) {
+    let spawnPosition; // player position after exiting a location
+    let exitTo; // location id
+
     const newEvent = findAllEvents().find(event => event.x === x && event.y === y);
 
     if (newEvent) {
@@ -196,13 +198,13 @@ function checkForAnyEvent(x, y) {
 
         if (newEvent.type === "location") {
             spawnPosition = {x: newEvent.x, y: newEvent.y};
-            spawnChapter = levelId;
             const locationId = newEvent.id;
             handleDungeonAccess(locationId, {x: newEvent.x, y: newEvent.y});
         }
 
         if (newEvent.type === "locationExit") {
-            exitDungeon(spawnChapter, spawnPosition);
+            exitTo = newEvent.exitTo;
+            exitDungeon(exitTo, spawnPosition);
         }
 
         if (newEvent.type === "trap") {
@@ -224,6 +226,11 @@ function checkForAnyEvent(x, y) {
             const teleportId = newEvent.id;
             const teleportCoordinates = {x: newEvent.x, y: newEvent.y};
             initTeleport(teleportId, teleportCoordinates);
+        }
+
+        if (newEvent.type === "altar") {
+            const altarId = newEvent.id;
+            initAltar(altarId);
         }
     }
 }

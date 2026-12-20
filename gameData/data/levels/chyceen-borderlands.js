@@ -35,8 +35,8 @@ export const locationData = {
     ],
     "player": {
         "type": "player",
-        "x": 0,
-        "y": 0
+        "x": 11,
+        "y": 2
     },
     "tileData": {
         "npcs": [],
@@ -80,6 +80,14 @@ export const locationData = {
                 "y": 2
             }
         ],
-        "teleports": []
+        "teleports": [],
+        "altars": [
+            {
+                "type": "altar",
+                "id": "chyceen-borderlands-tut-altar-1",
+                "x": 1,
+                "y": 4
+            }
+        ]
     }
 }

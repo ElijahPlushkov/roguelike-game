@@ -41,7 +41,8 @@
           "arch": ["x64"]
         }
       ],
-      "icon": "gameData/assets/beetlejust-demo-icon.ico"
+      "icon": "gameData/assets/beetlejust-demo-icon.ico",
+      "electronLanguages": ["en-US"]
     },
     "nsis": {
       "oneClick": false,

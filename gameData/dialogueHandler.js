@@ -65,7 +65,6 @@ export function initDialogue(dialogueId, stateKey, dialogueSource = null) {
             checkOptionConditions(option.optionConditions)
         );
 
-        console.log(gameData.quests);
         let optionsCount = 1;
 
         visibleOptions.forEach(option => {

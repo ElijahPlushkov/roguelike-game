@@ -56,7 +56,7 @@ export function accessDoor(x, y) {
                     status = "unlocked";
                     unlockButton.classList.add("hidden");
                     bashButton.classList.add("hidden");
-                    adventureLogHandler.appendSuccessfulMessage("You successfully unlocked the door. You gained " + door.reward.pollen + " pollen.");
+                    adventureLogHandler.appendSuccessfulMessage("You successfully unlocked the door. You gained " + door.reward.pollen + " pollen grains.");
 
                     resolveDoorEncounter(door, doorId, status, doorDescription, doorOptions, doorWindow, door.script);
                 } else {
@@ -73,7 +73,7 @@ export function accessDoor(x, y) {
                     status = "bashed";
                     unlockButton.classList.add("hidden");
                     bashButton.classList.add("hidden");
-                    adventureLogHandler.appendSuccessfulMessage("You bashed the door with all your might. You gained " + door.reward.pollen + " pollen.");
+                    adventureLogHandler.appendSuccessfulMessage("You bashed the door with all your might. You gained " + door.reward.pollen + " pollen grains.");
 
                     resolveDoorEncounter(door, doorId, status, doorDescription, doorOptions, doorWindow, door.script);
                 } else {

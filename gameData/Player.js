@@ -178,8 +178,8 @@ export class Player {
         return this.spellChance;
     }
 
-    setStartingInventory() {
-
+    getPollen() {
+        return this.pollen;
     }
 
     changeAttributes(stat) {

@@ -134,7 +134,7 @@ let levelData = {};
 
 let levelId = "";
 
-let levelName = "";
+let locationName = document.querySelector(".location-name");
 
 let map = [];
 
@@ -149,7 +149,6 @@ export function parseLevelData(id, spawnPosition) {
     let level = getLocation(id);
 
     levelData = level;
-    levelName = level.name;
     levelId = level.id;
     map = level.tilemap;
     sections = level.sections || [];
@@ -161,9 +160,10 @@ export function parseLevelData(id, spawnPosition) {
 
     stationaryEnemies = createStationaryEnemies() || [];
     gameData.currentLocation = levelId;
+    locationName.textContent = level.name;
 }
 
-export { levelData, levelId, levelName, map, sections, playerCoordinates, stationaryEnemies };
+export { levelData, levelId, map, sections, playerCoordinates, stationaryEnemies };
 
 function createStationaryEnemies() {
     const stationaryEnemies = levelData.tileData.enemies.filter(enemy => enemy.enemyType === "stationary");

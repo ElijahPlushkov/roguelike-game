@@ -1,0 +1,30 @@
+.altar-box {
+    position: fixed;
+    top: 93px;
+    right: 500px;
+    width: 680px;
+    height: 420px;
+    background: var(--event-box-background-color);
+    border-radius: 5px;
+    padding: 5px;
+}
+
+.altar-content {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    height: 95%;
+    gap: 10px;
+}
+
+.altar-description {
+    font-size: 16px;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+.altar-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-top: 1px solid var(--main-text-color);
+}
