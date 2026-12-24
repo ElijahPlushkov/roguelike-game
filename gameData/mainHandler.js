@@ -1,6 +1,6 @@
 import {
     gameData, journalClose, levelData, playerCoordinates,
-    parseLevelData, levelId, player, stationaryEnemies
+    parseLevelData, player, stationaryEnemies, armorType
 } from "./data/gameData.js";
 import { initEvent } from "./eventHandler.js";
 import { mapRender } from "./mapRender.js";
@@ -21,6 +21,7 @@ import { initActivator, isActivatorDetected } from "./activatorHandler.js";
 import { initTeleport } from "./teleportHandler.js";
 import { PrayerBook } from "./PrayerBook.js";
 import { initAltar } from "./altarHandler.js";
+import { armorData } from "./data/armorData.js";
 
 export let previousCoordinates = {
     x: 0,
@@ -320,3 +321,25 @@ const prayerBookClose = document.querySelector(".prayer-book-close");
 prayerBookClose.addEventListener("click", () => {
    prayerBookUpdater.closePrayersBook();
 });
+
+displayArmorType();
+
+function displayArmorType() {
+    let currentArmor = armorData.armors.find(armor => armor.id === gameData.armor);
+    if (currentArmor) {
+        let type = currentArmor.type;
+
+        if (type === "clothes") {
+            armorType.textContent = " (C)";
+        } else if ( type === "light") {
+            armorType.textContent = " (L)";
+        } else if (type === "medium") {
+            armorType.textContent = " (M)";
+        } else if (type === "heavy") {
+            armorType.textContent = " (H)";
+        }
+    } else {
+        armorType.textContent = " (U)";
+    }
+
+}

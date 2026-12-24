@@ -30,7 +30,7 @@ export class Player {
 
     accuracy = 0;
     evasion = 0;
-    spellChance = 50;
+    spellChance = 99;
 
     ammunition = 0;
 

@@ -14,17 +14,14 @@ export function initCombat(enemyId, enemyType, enemyCoordinates = null, enemyRac
         enemy = getEnemy(enemyId);
         let uniqueEnemyFactory = new UniqueEnemyFactory();
         enemy = uniqueEnemyFactory.createUniqueEnemy(enemy);
-        console.log(enemy);
     } else if (enemyType.includes("random")) {
         let enemyFactory = new RandomEnemyFactory();
         enemy = enemyFactory.createRandomEnemy(enemyType, enemyRace);
-        console.log(enemy);
     } else if (enemyType === "npc") {
         let npcFactory = new NpcEnemyFactory();
         let npc = getNpc(enemyId);
         enemy = npcFactory.createNpcEnemy(npc);
         npcCoordinates = npc.coordinates;
-        console.log(enemy);
     }
 
     // start a new combat

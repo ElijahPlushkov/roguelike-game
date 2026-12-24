@@ -25,7 +25,7 @@ export const gameData = {
 
     pollen: 10,
 
-    prayers: ["modus-domini", "divina-intervention", "acid-arrow", "sound-wave"],
+    prayers: ["modus-domini", "divina-intervention", "acid-arrow", "sound-wave", "blinding-flash"],
 
     health: 20,
     currentHealth: 20,
@@ -102,12 +102,18 @@ const displayPollen = document.querySelector(".pollen-stat-value");
 displayPollen.textContent = gameData.pollen;
 
 const displayArmorRate = document.querySelector(".armor-rate");
-displayArmorRate.textContent = player.armor.armorRate;
+if (player.armor) {
+    displayArmorRate.textContent = player.armor.armorRate;
+} else {
+    displayArmorRate.textContent = "0";
+}
 
 const displayWeapon = document.querySelector(".combat-weapon");
 displayWeapon.textContent = player.weapon.name;
 
 const armorRateModifier = document.querySelector(".armor-rate-modifier");
+
+const armorType = document.querySelector(".armor-rate-type");
 
 const agilityModifier = document.querySelector(".agility-modifier");
 
@@ -126,6 +132,7 @@ const specialMessageOptions = document.querySelector(".special-message-options")
 
 export { displayMaxHealth, displayCurrentHealth, displayMaxMysticism, displayCurrentMysticism, displayWillpower,
     displayReputation, displayMight, displayPrayer, displayAgility, displayPollen, displayArmorRate, armorRateModifier,
+    armorType,
     agilityModifier,
     journalWindow, journalClose, combatWindow, combatLog, dungeonWindow,
     specialMessageWindow, specialMessageDescription, specialMessageOptions };
@@ -159,6 +166,7 @@ export function parseLevelData(id, spawnPosition) {
     mapRender(map, playerCoordinates);
 
     stationaryEnemies = createStationaryEnemies() || [];
+
     gameData.currentLocation = levelId;
     locationName.textContent = level.name;
 }

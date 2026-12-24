@@ -10,6 +10,13 @@ export function divinaIntervention() {
     parseLevelData("chyceen-borderlands", {x: 0, y: 0});
 }
 
-export function acidArrow() {
-    return 10; // damage
+export function blindingFlash(enemy) {
+    let enemyAccuracy = enemy.accuracy;
+    console.log(enemyAccuracy);
+    enemy.accuracy = 10;
+    console.log(enemy.accuracy);
+    setTimeout(() => {
+        enemy.accuracy = enemyAccuracy;
+        console.log(enemy.accuracy);
+    }, 5000);
 }

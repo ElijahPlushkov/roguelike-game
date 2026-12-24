@@ -1,8 +1,9 @@
-import { divinaIntervention, modusDomini } from "./prayerEffects.js";
+import { blindingFlash, divinaIntervention, modusDomini } from "./prayerEffects.js";
 
 export const prayerData = {
     "id": "prayers",
     "prayers": [
+        //utility
         {
             "id": "modus-domini",
             "name": "Modus Domini",
@@ -21,6 +22,7 @@ export const prayerData = {
             "isCombat": false,
             "school": ""
         },
+        // combat
         {
             "id": "acid-arrow",
             "name": "Acid Arrow",
@@ -41,6 +43,15 @@ export const prayerData = {
                 "damage": 5,
                 "type": "sound"
             },
+            "cost": 3, // mysticism
+            "isCombat": true,
+            "school": ""
+        },
+        {
+            "id": "blinding-flash",
+            "name": "Blinding Flash",
+            "requirement": 7, // prayer
+            "effect": blindingFlash,
             "cost": 3, // mysticism
             "isCombat": true,
             "school": ""

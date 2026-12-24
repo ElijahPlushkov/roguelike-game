@@ -117,8 +117,9 @@ export class Combat {
 
         const prayerDamage = Number(button.dataset.damage);
         const damageType = button.dataset.damageType;
+        const prayerEffect = button.dataset.effect || null;
 
-        this.executeAttackRound(prayerDamage, damageType, {"id": button.id, "magic": true});
+        this.executeAttackRound(prayerDamage, damageType, {"id": button.id, "magic": true, "effect": prayerEffect});
     }
 
     handleAttackButtons = (event) => {
@@ -183,96 +184,23 @@ export class Combat {
         }
     }
 
-    createActionButtons(className, text, actionType) {
-        const btn = document.createElement('button');
-        btn.className = `combat-button action-button ${className}`;
-        btn.textContent = text;
-        btn.dataset.action = actionType;
-        return btn;
-    }
-
-    removeActionButtons() {
-        this.actionTypes.innerHTML = "";
-    }
-
-    fleeCombat() {
-        this.isCombatOn = false;
-
-        playerCoordinates.x = previousCoordinates.x;
-        playerCoordinates.y = previousCoordinates.y;
-
-        gameData.playerCoordinates.x = previousCoordinates.x;
-        gameData.playerCoordinates.y = previousCoordinates.y;
-
-        this.statChanger.changeStats({["pollen"]: -10}, {["reputation"]: -1});
-        this.adventureLogHandler.appendFleeMessage("You flee from your enemy.");
-        this.clearCombatState();
-        // closes dungeon and event windows after fleeing combat
-        dungeonWindow.classList.add("hidden");
-        eventWindow.classList.add("hidden");
-        mapRender();
-    }
-
-    hasFled() {
-        if (this.enemy.difficulty === 'boss' || this.enemy.difficulty === 'legendary') {
-            return false;
-        }
-        return this.player.agility - this.enemy.characteristics.agility >= 3;
-    }
-
-    checkReputation() {
-        return this.player.reputation - this.enemy.characteristics.reputation >= 2;
-    }
-
-    toggleCombatButtons() {
-        this.actionTypes.classList.add("hidden");
-        this.attackTypes.classList.remove("hidden");
-    }
-
-    toggleShield = (event) => {
-        const button = event.target.closest(".shield");
-        if (!button) return;
-
-        this.shield.classList.toggle("shield-active");
-        if (this.shield.classList.contains("shield-active")) {
-            this.equipShield();
-        } else {
-            this.unequipShield();
-        }
-    }
-
-    equipShield() {
-        this.player.armor.armorRate = this.player.armor.armorRate + this.player.shield.armorRate;
-        this.player.agility = this.player.agility - this.player.shield.armorRate;
-        this.isShieldEquipped = true;
-
-        armorRateModifier.classList.add("positiveBuff");
-        armorRateModifier.textContent = `(+${this.player.shield.armorRate})`;
-
-        agilityModifier.classList.add("negativeBuff");
-        agilityModifier.textContent = `(-${this.player.shield.armorRate})`;
-    }
-
-    unequipShield() {
-        this.player.armor.armorRate = this.player.armor.armorRate - this.player.shield.armorRate;
-        this.player.agility = this.player.agility + this.player.shield.armorRate / 2;
-        this.isShieldEquipped = false;
-
-        armorRateModifier.textContent = "";
-
-        agilityModifier.textContent = "";
-        this.shield.classList.remove("shield-active");
-    }
-
     playerAttack(weaponDamage, attackType, magic = null) {
         if (magic) {
             if (this.prayerBookHandler.hasEnoughMysticismCombatPrayer(magic.id)) {
                 if (this.prayerBookHandler.checkSpellChance()) {
-                    let damageDealt = weaponDamage;
-                    this.decreaseEnemyHealth(damageDealt);
-                    this.prayerBookHandler.decreasePlayerCurrentMysticismInCombat(magic.id);
-                    this.displayPlayerCombatMessage("You deal " + damageDealt + " " + attackType + " D.");
-                    return;
+                    if (magic.effect) {
+                        let prayer = this.prayerBookHandler.findPrayer(magic.id);
+                        console.log(prayer);
+                        prayer.effect(this.enemy);
+                        this.prayerBookHandler.decreasePlayerCurrentMysticismInCombat(magic.id);
+                        this.displayPlayerCombatMessage("You invoke a prayer.");
+                    } else {
+                        let damageDealt = weaponDamage;
+                        this.decreaseEnemyHealth(damageDealt);
+                        this.prayerBookHandler.decreasePlayerCurrentMysticismInCombat(magic.id);
+                        this.displayPlayerCombatMessage("You deal " + damageDealt + " " + attackType + " D.");
+                        return;
+                    }
                 } else {
                     this.prayerBookHandler.decreasePlayerCurrentMysticismInCombat(magic.id);
                     this.displayPlayerCombatMessage("You fail to cast the spell.");
@@ -282,47 +210,47 @@ export class Combat {
                 this.displayPlayerCombatMessage("Not enough mysticism.");
                 return;
             }
-        }
-
-        if (attackType === "ranged" && this.player.ammunition <= 0) {
-            this.displayPlayerCombatMessage("Your ammunition is depleted.");
-            return;
-        }
-        // calculate if an attack was successful
-        let hitChance = Math.floor((this.player.agility / (this.enemy.characteristics.agility * 1.5)) * 100 + (this.player.accuracy / 2));
-        let dodgeChance = Math.floor((this.enemy.characteristics.agility / this.player.agility)  * 10 + (this.enemy.evasion / 2));
-
-        let hasHit = hitChance - dodgeChance;
-
-        // regular strike
-        let roll = Math.floor(Math.random() * 100);
-        let chance = Math.max(5, Math.min(95, hasHit));
-
-        // lucky strike
-        let luckyRoll = Math.floor(Math.random() * 100);
-        let luckyStrikeChance = 2;
-
-        if (roll > chance && luckyRoll > luckyStrikeChance) {
-            this.displayPlayerCombatMessage("You miss.");
-            if (attackType === "ranged") {
-                this.player.ammunition -= 1;
-                this.ammunitionCounter.textContent = this.player.ammunition;
-            }
         } else {
-            if (attackType === "ranged") {
-                this.player.ammunition -= 1;
-                this.ammunitionCounter.textContent = this.player.ammunition;
+            if (attackType === "ranged" && this.player.ammunition <= 0) {
+                this.displayPlayerCombatMessage("Your ammunition is depleted.");
+                return;
             }
-            // calculate damage
-            let damageReduction = this.calculateDamageReduction(attackType, "player");
-            let damageDealt = (weaponDamage - this.enemy.armor.armorRate) * this.player.might;
-            let reduction = Math.floor(damageDealt / 100 * damageReduction);
-            damageDealt = damageDealt - reduction;
-            if (damageDealt <= 0) {
-                damageDealt = 1;
+            // calculate if an attack was successful
+            let hitChance = Math.floor((this.player.agility / (this.enemy.characteristics.agility * 1.5)) * 100 + (this.player.accuracy / 2));
+            let dodgeChance = Math.floor((this.enemy.characteristics.agility / this.player.agility)  * 10 + (this.enemy.evasion / 2));
+
+            let hasHit = hitChance - dodgeChance;
+
+            // regular strike
+            let roll = Math.floor(Math.random() * 100);
+            let chance = Math.max(5, Math.min(95, hasHit));
+
+            // lucky strike
+            let luckyRoll = Math.floor(Math.random() * 100);
+            let luckyStrikeChance = 2;
+
+            if (roll > chance && luckyRoll > luckyStrikeChance) {
+                this.displayPlayerCombatMessage("You miss.");
+                if (attackType === "ranged") {
+                    this.player.ammunition -= 1;
+                    this.ammunitionCounter.textContent = this.player.ammunition;
+                }
+            } else {
+                if (attackType === "ranged") {
+                    this.player.ammunition -= 1;
+                    this.ammunitionCounter.textContent = this.player.ammunition;
+                }
+                // calculate damage
+                let damageReduction = this.calculateDamageReduction(attackType, "player");
+                let damageDealt = (weaponDamage - this.enemy.armor.armorRate) * this.player.might;
+                let reduction = Math.floor(damageDealt / 100 * damageReduction);
+                damageDealt = damageDealt - reduction;
+                if (damageDealt <= 0) {
+                    damageDealt = 1;
+                }
+                this.decreaseEnemyHealth(damageDealt);
+                this.displayPlayerCombatMessage("You deal " + damageDealt + "D.");
             }
-            this.decreaseEnemyHealth(damageDealt);
-            this.displayPlayerCombatMessage("You deal " + damageDealt + "D.");
         }
     }
 
@@ -480,6 +408,10 @@ export class Combat {
         displayCurrentHealth.textContent = this.player.currentHealth;
     }
 
+    applyPrayerEffect(prayerId) {
+
+    }
+
     displayPlayerCombatMessage(message) {
         let newMessage = document.createElement("p");
         newMessage.textContent = message;
@@ -527,4 +459,86 @@ export class Combat {
         this.statChanger.changeStats({"pollen": pollenChange});
         this.adventureLogHandler.appendCombatResolutionMessage(charKey, increase, pollenChange, race);
     }
+
+    createActionButtons(className, text, actionType) {
+        const btn = document.createElement('button');
+        btn.className = `combat-button action-button ${className}`;
+        btn.textContent = text;
+        btn.dataset.action = actionType;
+        return btn;
+    }
+
+    removeActionButtons() {
+        this.actionTypes.innerHTML = "";
+    }
+
+    fleeCombat() {
+        this.isCombatOn = false;
+
+        playerCoordinates.x = previousCoordinates.x;
+        playerCoordinates.y = previousCoordinates.y;
+
+        gameData.playerCoordinates.x = previousCoordinates.x;
+        gameData.playerCoordinates.y = previousCoordinates.y;
+
+        this.statChanger.changeStats({["pollen"]: -10}, {["reputation"]: -1});
+        this.adventureLogHandler.appendFleeMessage("You flee from your enemy.");
+        this.clearCombatState();
+        // closes dungeon and event windows after fleeing combat
+        dungeonWindow.classList.add("hidden");
+        eventWindow.classList.add("hidden");
+        mapRender();
+    }
+
+    hasFled() {
+        if (this.enemy.difficulty === 'boss' || this.enemy.difficulty === 'legendary') {
+            return false;
+        }
+        return this.player.agility - this.enemy.characteristics.agility >= 3;
+    }
+
+    checkReputation() {
+        return this.player.reputation - this.enemy.characteristics.reputation >= 2;
+    }
+
+    toggleCombatButtons() {
+        this.actionTypes.classList.add("hidden");
+        this.attackTypes.classList.remove("hidden");
+    }
+
+    toggleShield = (event) => {
+        const button = event.target.closest(".shield");
+        if (!button) return;
+
+        this.shield.classList.toggle("shield-active");
+        if (this.shield.classList.contains("shield-active")) {
+            this.equipShield();
+        } else {
+            this.unequipShield();
+        }
+    }
+
+    equipShield() {
+        this.player.armor.armorRate = this.player.armor.armorRate + this.player.shield.armorRate;
+        this.player.agility = this.player.agility - this.player.shield.armorRate;
+        this.isShieldEquipped = true;
+
+        armorRateModifier.classList.add("positiveBuff");
+        armorRateModifier.textContent = `(+${this.player.shield.armorRate})`;
+
+        agilityModifier.classList.add("negativeBuff");
+        agilityModifier.textContent = `(-${this.player.shield.armorRate})`;
+    }
+
+    unequipShield() {
+        this.player.armor.armorRate = this.player.armor.armorRate - this.player.shield.armorRate;
+        this.player.agility = this.player.agility + this.player.shield.armorRate / 2;
+        this.isShieldEquipped = false;
+
+        armorRateModifier.textContent = "";
+
+        agilityModifier.textContent = "";
+        this.shield.classList.remove("shield-active");
+    }
 }
+

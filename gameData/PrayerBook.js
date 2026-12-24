@@ -37,9 +37,17 @@ export class PrayerBook {
             let newCombatPrayerButton = document.createElement("button");
             newCombatPrayerButton.id = combatPrayer.id;
             newCombatPrayerButton.classList.add("combat-prayer-button");
-            newCombatPrayerButton.dataset.damage = combatPrayer.effect.damage;
-            newCombatPrayerButton.dataset.damageType = combatPrayer.effect.type;
+            if (typeof combatPrayer.effect === "function") {
+                newCombatPrayerButton.dataset.effect = combatPrayer.id;
+                console.log(combatPrayer.id);
+            } else {
+                newCombatPrayerButton.dataset.damage = combatPrayer.effect.damage;
+                newCombatPrayerButton.dataset.damageType = combatPrayer.effect.type;
+            }
             newCombatPrayerButton.textContent = combatPrayer.name;
+
+            console.log(newCombatPrayerButton);
+
             this.combatPrayers.append(newCombatPrayerButton);
             this.combatPrayers.classList.remove("hidden");
         });
