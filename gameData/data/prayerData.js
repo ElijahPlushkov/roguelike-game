@@ -50,7 +50,7 @@ export const prayerData = {
         {
             "id": "blinding-flash",
             "name": "Blinding Flash",
-            "requirement": 7, // prayer
+            "requirement": 4, // prayer
             "effect": blindingFlash,
             "cost": 3, // mysticism
             "isCombat": true,

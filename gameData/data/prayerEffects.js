@@ -12,11 +12,8 @@ export function divinaIntervention() {
 
 export function blindingFlash(enemy) {
     let enemyAccuracy = enemy.accuracy;
-    console.log(enemyAccuracy);
-    enemy.accuracy = 10;
-    console.log(enemy.accuracy);
+    enemy.accuracy = 0;
     setTimeout(() => {
         enemy.accuracy = enemyAccuracy;
-        console.log(enemy.accuracy);
     }, 5000);
 }

@@ -190,8 +190,8 @@ export class Combat {
                 if (this.prayerBookHandler.checkSpellChance()) {
                     if (magic.effect) {
                         let prayer = this.prayerBookHandler.findPrayer(magic.id);
-                        console.log(prayer);
                         prayer.effect(this.enemy);
+                        //TODO add enemy willpower check
                         this.prayerBookHandler.decreasePlayerCurrentMysticismInCombat(magic.id);
                         this.displayPlayerCombatMessage("You invoke a prayer.");
                     } else {
@@ -329,9 +329,6 @@ export class Combat {
     }
 
     displayPlayerInfo(player) {
-        // let playerWeapon = document.querySelector(".combat-weapon");
-        // playerWeapon.textContent = player.weapon.name;
-
         let chopDamage = document.querySelector(".weapon-chop-damage");
         chopDamage.textContent = player.weapon.attackTypes.chop;
 
@@ -406,10 +403,6 @@ export class Combat {
         this.player.setCurrentHealth(this.player.getCurrentHealth() - damageDealt);
         gameData.currentHealth = this.player.currentHealth;
         displayCurrentHealth.textContent = this.player.currentHealth;
-    }
-
-    applyPrayerEffect(prayerId) {
-
     }
 
     displayPlayerCombatMessage(message) {

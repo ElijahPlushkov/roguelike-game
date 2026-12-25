@@ -5,8 +5,8 @@ export const altarData = {
             "id": "chyceen-borderlands-tut-altar-1",
             "isFunctioning": true,
             "deity": "Tut",
-            "prayers": [],
-            "quest": {}
+            "prayer": "blinding-flash",
+            "quest": ""
         }
     ]
 }

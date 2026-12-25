@@ -1,15 +1,22 @@
 import { altarData } from "./data/altarData.js";
 import { displayCurrentHealth, displayCurrentMysticism, displayPollen, gameData, player } from "./data/gameData.js";
+import { prayerData } from "./data/prayerData.js";
+import { PrayerBook } from "./PrayerBook.js";
+
+const prayerBookUpdater = new PrayerBook();
 
 const altarWindow = document.querySelector(".altar-box");
 const altarDescription = document.querySelector(".altar-description");
 const altarOptions = document.querySelector(".altar-options");
-let prayersButton;
+
+let prayerButton;
 let questButton;
 let restoreHealthButton;
 let restoreMysticismButton;
 let leaveButton;
 
+let availablePrayerName;
+let availablePrayerCost;
 let restoreHealthCost;
 let restoreMysticismCost;
 
@@ -20,8 +27,21 @@ export function initAltar(id) {
     altarWindow.classList.remove("hidden");
     if (altar.isFunctioning) {
         altarDescription.textContent = "Thou seest an altar devoted to " + altar.deity + ". What is thy request?";
-        prayersButton = createAltarButtons("prayers");
-        questButton = createAltarButtons("quest");
+
+        if (altar.prayer && !gameData.prayers.find(prayer => altar.prayer === prayer)) {
+            let prayer = prayerData.prayers.find(prayer => altar.prayer === prayer.id)
+            availablePrayerName = prayer.name;
+            availablePrayerCost = calculatePrayerCost();
+            prayerButton = createAltarButtons("prayer");
+            prayerButton.onclick = () => {
+                learnPrayer(altar.prayer, prayer.requirement);
+            }
+        }
+
+        if (altar.quest) {
+            questButton = createAltarButtons("quest");
+        }
+
         if (player.getCurrentHealth() < player.getHealth()) {
             restoreHealthCost = calculateRestoreHealthCost();
             restoreHealthButton = createAltarButtons("health");
@@ -38,7 +58,9 @@ export function initAltar(id) {
                 restoreMysticism();
             }
         }
+
         leaveButton = createAltarButtons("leave");
+
     } else {
         altarDescription.textContent = "This altar is abandoned. Restore it and be granted a divine boon.";
         leaveButton = createAltarButtons("leave");
@@ -52,11 +74,31 @@ export function initAltar(id) {
     }
 }
 
+function learnPrayer(newPrayerId, requirement) {
+    if (player.getPrayer() >= requirement) {
+        if (player.getPollen() >= availablePrayerCost) {
+            decreasePollen(availablePrayerCost);
+
+            gameData.prayers.push(newPrayerId);
+            prayerBookUpdater.addNewPrayer(newPrayerId);
+
+            altarDescription.textContent = "Thee hath learnt a new prayer.";
+            prayerButton.remove();
+        } else {
+            altarDescription.textContent = "Thou hast not enough pollen grains.";
+        }
+    } else {
+        altarDescription.textContent = "Thou art not pious enough to learn this prayer.";
+    }
+}
+
+function calculatePrayerCost() {
+    return 5; // TODO think of how to actually calculate it
+}
+
 function restoreHealth() {
     if (player.getPollen() >= restoreHealthCost) {
-        player.setPollen(player.getPollen() - restoreHealthCost);
-        gameData.pollen = player.getPollen();
-        displayPollen.textContent = player.getPollen();
+        decreasePollen(restoreHealthCost);
 
         player.setCurrentHealth(player.getHealth());
         gameData.currentHealth = player.getHealth();
@@ -70,9 +112,7 @@ function restoreHealth() {
 
 function restoreMysticism() {
     if (player.getPollen() >= restoreMysticismCost) {
-        player.setPollen(player.getPollen() - restoreMysticismCost);
-        gameData.pollen = player.getPollen();
-        displayPollen.textContent = player.getPollen();
+        decreasePollen(restoreMysticismCost);
 
         player.setCurrentMysticism(player.getMysticism());
         gameData.currentMysticism = player.getMysticism();
@@ -82,6 +122,12 @@ function restoreMysticism() {
     } else {
         altarDescription.textContent = "Thou hast not enough pollen grains.";
     }
+}
+
+function decreasePollen(numberTakeAway) {
+    player.setPollen(player.getPollen() - numberTakeAway);
+    gameData.pollen = player.getPollen();
+    displayPollen.textContent = player.getPollen();
 }
 
 function calculateRestoreHealthCost() {
@@ -95,8 +141,8 @@ function calculateRestoreMysticismCost() {
 function createAltarButtons(type) {
     const button = document.createElement("button");
     button.classList.add("option-button");
-    if (type === "prayers") {
-        button.textContent = "Learn a new prayer.";
+    if (type === "prayer") {
+        button.textContent = "Learn a new prayer: " + availablePrayerName + " (" + availablePrayerCost + ")";
     } else if (type === "quest") {
         button.textContent = "Take a holy quest.";
     } else if (type === "health") {

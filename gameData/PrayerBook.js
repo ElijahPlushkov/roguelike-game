@@ -1,6 +1,6 @@
 import { AdventureLog } from "./AdventureLog.js";
 import { prayerData } from "./data/prayerData.js";
-import {displayCurrentMysticism, gameData, player} from "./data/gameData.js";
+import { displayCurrentMysticism, gameData, player } from "./data/gameData.js";
 
 const adventureLogHandler = new AdventureLog();
 
@@ -27,7 +27,16 @@ export class PrayerBook {
             newPrayerLi.classList.add("prayer-book-prayer");
             newPrayerLi.textContent = prayer.name;
             this.prayerList.append(newPrayerLi);
-        })
+        });
+    }
+
+    addNewPrayer(prayerId) {
+        let newPrayerLi = document.createElement("li");
+        let prayer = this.findPrayer(prayerId);
+        newPrayerLi.id = prayer.id;
+        newPrayerLi.classList.add("prayer-book-prayer");
+        newPrayerLi.textContent = prayer.name;
+        this.prayerList.append(newPrayerLi);
     }
 
     displayCombatPrayers() {
@@ -39,14 +48,11 @@ export class PrayerBook {
             newCombatPrayerButton.classList.add("combat-prayer-button");
             if (typeof combatPrayer.effect === "function") {
                 newCombatPrayerButton.dataset.effect = combatPrayer.id;
-                console.log(combatPrayer.id);
             } else {
                 newCombatPrayerButton.dataset.damage = combatPrayer.effect.damage;
                 newCombatPrayerButton.dataset.damageType = combatPrayer.effect.type;
             }
             newCombatPrayerButton.textContent = combatPrayer.name;
-
-            console.log(newCombatPrayerButton);
 
             this.combatPrayers.append(newCombatPrayerButton);
             this.combatPrayers.classList.remove("hidden");
@@ -94,7 +100,7 @@ export class PrayerBook {
     }
 
     decreaseCurrentMysticism(prayer) {
-        player.setCurrentMysticism(player.currentMysticism -= prayer.cost);
+        player.setCurrentMysticism(player.currentMysticism - prayer.cost);
         displayCurrentMysticism.textContent = player.getCurrentMysticism();
         gameData.currentMysticism = player.getCurrentMysticism();
     }

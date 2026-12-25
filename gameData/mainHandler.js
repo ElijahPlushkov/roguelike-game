@@ -328,7 +328,6 @@ function displayArmorType() {
     let currentArmor = armorData.armors.find(armor => armor.id === gameData.armor);
     if (currentArmor) {
         let type = currentArmor.type;
-
         if (type === "clothes") {
             armorType.textContent = " (C)";
         } else if ( type === "light") {
@@ -341,5 +340,4 @@ function displayArmorType() {
     } else {
         armorType.textContent = " (U)";
     }
-
 }
