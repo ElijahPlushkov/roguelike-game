@@ -8,8 +8,7 @@ export const doorData = {
             "tileType": "door",
             "isLocked": "",
             "rejection": "",
-            "description": "You see a decayed door with some wooden planks missing. A clammy wind is seeping out through the gaps. Water is dripping down from moss-covered bricks above you. You feel chilly.",
-            "reward": {}
+            "description": "You see a decayed door with some wooden planks missing. A clammy wind is seeping out through the gaps. Water is dripping down from moss-covered bricks above you. You feel chilly."
         },
 
         {
@@ -18,76 +17,57 @@ export const doorData = {
             "tileType": "door",
             "isLocked": "",
             "rejection": "",
-            "description": "You open the door to a large webby room.",
-            "reward": {}
+            "description": "You open the door to a large webby room."
         },
         {
             "id": "spider-lair-door-3",
             "type": "door",
             "tileType": "door",
-            "isLocked": "3",
+            "isLocked": 3,
             "rejection": "",
-            "description": "A sturdy oak door looks battered from unfruitful attempts at bashing it.",
-            "reward": {
-                "pollen": 3
-            }
+            "description": "A sturdy oak door looks battered from unfruitful attempts at bashing it."
         },
         // ant colony
         {
             "id": "ant-col-door-1",
             "type": "door",
             "tileType": "door",
-            "isLocked": "2",
+            "isLocked": 2,
             "rejection": "",
-            "description": "An old wooden door seems like it was restored and fortified not long ago.",
-            "reward": {
-                "pollen": 2
-            }
+            "description": "An old wooden door seems like it was restored and fortified not long ago."
         },
         {
             "id": "ant-col-door-2-abandoned-halls",
             "type": "door",
             "tileType": "door",
-            "isLocked": "10",
+            "isLocked": 10,
             "rejection": "",
             "description": "You see a study door made of stone.",
-            "reward": {
-                "pollen": 10
-            },
             "script": "reveal-abandoned-hall"
         },
         {
             "id": "ant-col-door-3",
             "type": "door",
             "tileType": "door",
-            "isLocked": "10",
+            "isLocked": 10,
             "rejection": "",
-            "description": "In front of you there is a door that looks ancient and forgotten. You recognize some formic inscriptions.",
-            "reward": {
-                "pollen": 10
-            }
+            "description": "In front of you there is a door that looks ancient and forgotten. You recognize some formic inscriptions."
         },
         {
             "id": "ant-col-door-4",
             "type": "door",
             "tileType": "door",
-            "isLocked": "8",
+            "isLocked": 10,
             "rejection": "",
-            "description": "This door resembles the previous one. However, this time you can read the inscriptions: 'Queen's Chamber.'",
-            "reward": {
-                "pollen": 10
-            }
+            "description": "This door resembles the previous one. However, this time you can read the inscriptions: 'Queen's Chamber.'"
         },
         {
             "id": "ant-col-door-5",
             "type": "door",
             "tileType": "door",
-            "isLocked": "7",
+            "isLocked": 10,
             "rejection": "",
-            "description": "You see a sturdy door made of stone. The inscription says: 'Armory.'",
-            "reward": {
-                "pollen": 5
-            }
+            "description": "You see a sturdy door made of stone. The inscription says: 'Armory.'"
         },
         {
             "id": "ant-col-door-6",
@@ -95,8 +75,7 @@ export const doorData = {
             "tileType": "door",
             "isLocked": "",
             "rejection": "",
-            "description": "You open the door to the nursery chamber. You see a diseased ant attacking a young nurse.",
-            "reward": {}
+            "description": "You open the door to the nursery chamber. You see a diseased ant attacking a young nurse."
         },
         {
             "id": "ant-col-door-7",
@@ -116,8 +95,7 @@ export const doorData = {
             },
             "isLocked": "",
             "rejection": "Ag'Ra doesn't let you in.",
-            "description": "You open the door to the Queen's chamber. It's dark and quiet.",
-            "reward": {}
+            "description": "You open the door to the Queen's chamber. It's dark and quiet."
         },
         {
             "id": "ant-col-door-8",
@@ -137,8 +115,7 @@ export const doorData = {
             },
             "isLocked": "",
             "rejection": "You cannot bash or unlock this door.",
-            "description": "You open the door to an ant colony. It's poorly lit and looks miserable.",
-            "reward": {}
+            "description": "You open the door to an ant colony. It's poorly lit and looks miserable."
         },
         // first kingdom fort
         {
@@ -155,41 +132,62 @@ export const doorData = {
             },
             "isLocked": "",
             "rejection": "You cannot bash or unlock this door.",
-            "description": "You hear water flowing behind the door.",
-            "reward": {}
+            "description": "You hear water flowing behind the door."
         },
         {
             "id": "first-kingdom-site-door-2",
             "type": "door",
             "tileType": "door",
-            "isLocked": "6",
+            "isLocked": 6,
             "rejection": "An ancient door is sealed.",
-            "description": "You sense a strong smell of stagnant water and a faint odor of roses.",
-            "reward": {
-                "pollen": 5
-            }
+            "description": "You sense a strong smell of stagnant water and a faint odor of roses."
         },
         {
             "id": "first-kingdom-site-door-3",
             "type": "door",
             "tileType": "door",
-            "isLocked": "7",
+            "isLocked": 7,
             "rejection": "An ancient door is sealed.",
-            "description": "The stone door is covered with moisture and decayed plants.",
-            "reward": {
-                "pollen": 5
-            }
+            "description": "The stone door is covered with moisture and decayed plants."
         },
         {
             "id": "first-kingdom-site-door-4",
             "type": "door",
             "tileType": "door",
-            "isLocked": "7",
+            "isLocked": 7,
             "rejection": "An ancient door is sealed.",
-            "description": "You can see a short inscription on the door, but the script is so ancient you cannot decipher it.",
-            "reward": {
-                "pollen": 5
-            }
+            "description": "You can see a short inscription on the door, but the script is so ancient you cannot decipher it."
         },
+        // castle brandon
+        {
+            "id": "castle-brandon-entrance-west",
+            "type": "door",
+            "tileType": "door",
+            "requirements": {
+                "anyOf": [
+                    {
+                        "id": "",
+                        "": true
+                    }
+                ]
+            },
+            "rejection": "",
+            "description": "You see an imposing castle gate that can only be opened from the inside."
+        },
+        {
+            "id": "castle-brandon-entrance-east",
+            "type": "door",
+            "tileType": "door",
+            "requirements": {
+                "anyOf": [
+                    {
+                        "id": "",
+                        "": true
+                    }
+                ]
+            },
+            "rejection": "",
+            "description": "You see an imposing castle gate that can only be opened from the inside."
+        }
     ]
 }

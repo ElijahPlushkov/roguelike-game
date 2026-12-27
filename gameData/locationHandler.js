@@ -3,6 +3,7 @@ import { getLocation } from "./data/levels/locationDataManager.js";
 import { hasDiscoveredLocation, markLocationSeen } from "./helperFunctions.js";
 import { initCombat } from "./combatHandler.js";
 import { AdventureLog } from "./AdventureLog.js";
+import { canBashDoor, canPickLock } from "./doorHandler.js";
 
 let adventureLogHandler = new AdventureLog();
 
@@ -70,14 +71,6 @@ export function loadDungeon(id) {
 
 export function exitDungeon(id, spawnPosition) {
     parseLevelData(id, spawnPosition);
-}
-
-export function canPickLock(agility, lock) {
-    return (agility + Math.floor(Math.random() * agility)) > lock;
-}
-
-export function canBashDoor(might, lock) {
-    return (might + Math.floor(Math.random() * might)) > lock;
 }
 
 function handleGuardian(isGuardianDefeated, location) {

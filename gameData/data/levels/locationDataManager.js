@@ -2,13 +2,15 @@ import { locationData as chyceenBorderlands } from './chyceen-borderlands.js';
 import { locationData as spiderLair } from './spider-lair.js';
 import { locationData as antColony } from './ant-colony.js';
 import { locationData as firstKingdomSite } from './first-kingdom-site.js'
+import { locationData as castleBrandonExterior } from "./castle-brandon-exterior.js";
 import { gameData } from "../gameData.js";
 
 const locationRegistry = {
     "chyceen-borderlands": chyceenBorderlands,
     "spider-lair": spiderLair,
     "ant-colony": antColony,
-    "first-kingdom-site": firstKingdomSite
+    "first-kingdom-site": firstKingdomSite,
+    "castle-brandon-exterior": castleBrandonExterior
 };
 
 export function getLocation(id) {

@@ -13,9 +13,6 @@ export let trapData = {
             },
             "effect": {
                 "health": 3
-            },
-            "reward": {
-                "pollen": 1
             }
         },
         {
@@ -29,9 +26,6 @@ export let trapData = {
             },
             "effect": {
                 "mysticism": 5
-            },
-            "reward": {
-                "pollen": 2
             }
         },
         {
@@ -45,9 +39,6 @@ export let trapData = {
             },
             "effect": {
                 "might": -1
-            },
-            "reward": {
-                "pollen": 2
             }
         },
         //first-kingdom-site
@@ -62,9 +53,6 @@ export let trapData = {
             },
             "effect": {
                 "health": 8
-            },
-            "reward": {
-                "pollen": 3
             }
         },
         {
@@ -78,9 +66,6 @@ export let trapData = {
             },
             "effect": {
                 "health": 10
-            },
-            "reward": {
-                "pollen": 8
             }
         },
         {
@@ -94,9 +79,6 @@ export let trapData = {
             },
             "effect": {
                 "health": 11
-            },
-            "reward": {
-                "pollen": 9
             }
         }
     ]

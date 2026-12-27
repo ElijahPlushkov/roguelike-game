@@ -3,7 +3,6 @@ import { gameData, levelData } from "./data/gameData.js";
 import { endEvent, hasSeenEvent, hasSpecialRequirements, markEventSeen } from "./helperFunctions.js";
 import { ChangeStats } from "./ChangeStats.js";
 import { AdventureLog } from "./AdventureLog.js";
-import { canBashDoor, canPickLock } from "./locationHandler.js";
 
 let currentDoorData = doorData;
 
@@ -12,6 +11,9 @@ const doorDescription = document.querySelector(".door-description");
 const doorOptions = document.querySelector(".door-options");
 
 const adventureLogHandler = new AdventureLog();
+const statChanger = new ChangeStats();
+
+let reward;
 
 export function accessDoor(x, y) {
     const doors = [...(levelData.tileData.doors) || []];
@@ -35,16 +37,12 @@ export function accessDoor(x, y) {
 
         doorWindow.classList.remove("hidden");
         doorDescription.className = "event-text-color";
-        if (door.isLocked) {
-            doorDescription.textContent = door.description + " It is locked.";
-        } else {
-            doorDescription.textContent = door.description;
-        }
 
         gameData.isEventActive = true;
 
-        //check if the player can enter the door
         if (door.isLocked) {
+            doorDescription.textContent = door.description + " It is locked.";
+
             unlockButton.classList.remove("hidden");
             bashButton.classList.remove("hidden");
             leaveButton.classList.remove("hidden");
@@ -52,13 +50,14 @@ export function accessDoor(x, y) {
             unlockButton.onclick = () => {
                 let isUnlocked = canPickLock(gameData.playerCharacteristics.agility, door.isLocked);
                 if (isUnlocked) {
+                    reward = calculateDoorReward(door);
                     door.isLocked = "";
                     status = "unlocked";
                     unlockButton.classList.add("hidden");
                     bashButton.classList.add("hidden");
-                    adventureLogHandler.appendSuccessfulMessage("You successfully unlocked the door. You gained " + door.reward.pollen + " pollen grains.");
 
-                    resolveDoorEncounter(door, doorId, status, doorDescription, doorOptions, doorWindow, door.script);
+                    resolveDoorEncounter(door, doorId, status, doorDescription, doorOptions, doorWindow, reward, door.script);
+                    adventureLogHandler.appendSuccessfulMessage("You successfully unlocked the door. You gained " + reward.pollen + " pollen grains.");
                 } else {
                     adventureLogHandler.appendFailMessage("You failed to unlock the door.");
                     doorTile.type = "unwalkable";
@@ -69,13 +68,14 @@ export function accessDoor(x, y) {
             bashButton.onclick = () => {
                 let isBashed = canBashDoor(gameData.playerCharacteristics.might, door.isLocked);
                 if (isBashed) {
+                    reward = calculateDoorReward(door);
                     door.isLocked = "";
                     status = "bashed";
                     unlockButton.classList.add("hidden");
                     bashButton.classList.add("hidden");
-                    adventureLogHandler.appendSuccessfulMessage("You bashed the door with all your might. You gained " + door.reward.pollen + " pollen grains.");
 
-                    resolveDoorEncounter(door, doorId, status, doorDescription, doorOptions, doorWindow, door.script);
+                    resolveDoorEncounter(door, doorId, status, doorDescription, doorOptions, doorWindow, reward, door.script);
+                    adventureLogHandler.appendSuccessfulMessage("You bashed the door with all your might. You gained " + reward.pollen + " pollen grains.");
                 } else {
                     adventureLogHandler.appendFailMessage("You are too weak to bash this door.");
                     doorTile.type = "unwalkable";
@@ -90,20 +90,34 @@ export function accessDoor(x, y) {
                 doorOptions.textContent = "";
             }
         } else {
-            resolveDoorEncounter(door, doorId, status, doorDescription, doorOptions, doorWindow, door.script);
+            reward = calculateDoorReward(door);
+            resolveDoorEncounter(door, doorId, status, doorDescription, doorOptions, doorWindow, reward, door.script);
         }
     } else {
         return true;
     }
 }
 
-function resolveDoorEncounter(door, doorId, status, doorDescription, doorOptions, doorWindow, doorScript = null) {
+export function canPickLock(agility, lock) {
+    return (agility + Math.floor(Math.random() * agility)) > lock;
+}
+
+export function canBashDoor(might, lock) {
+    return (might + Math.floor(Math.random() * might)) > lock;
+}
+
+function resolveDoorEncounter(door, doorId, status, doorDescription, doorOptions, doorWindow, reward, doorScript = null) {
     endEvent(doorId, status, doorDescription, doorOptions, doorWindow, "door", doorScript);
-    const reward = door.reward;
-    let statChanger = new ChangeStats();
     statChanger.changeStats(reward);
     markEventSeen(doorId);
     gameData.isEventActive = false;
+}
+
+function calculateDoorReward(door) {
+    let quantity = door.isLocked ? Math.floor(Math.random() * door.isLocked) + 1 : 0
+    return {
+        "pollen": quantity
+    }
 }
 
 function createActionButton(type) {

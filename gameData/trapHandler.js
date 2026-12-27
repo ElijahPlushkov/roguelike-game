@@ -6,12 +6,14 @@ import { endEvent, markEventSeen } from "./helperFunctions.js";
 import { ChangeStats } from "./ChangeStats.js";
 
 const adventureLogHandler = new AdventureLog();
+const statChanger = new ChangeStats();
 
 const trapWindow = document.querySelector(".trap-box");
 const trapDescription = document.querySelector(".trap-description");
 const trapOptions = document.querySelector(".trap-options");
 
 let currentTrapData = trapData;
+let reward;
 
 export function initTrap(trapId, x, y) {
     let trap = currentTrapData.traps.find(trap => trapId === trap.id);
@@ -34,8 +36,9 @@ export function initTrap(trapId, x, y) {
             if (canDisarm(gameData.playerCharacteristics.agility, trap.disarm)) {
                 trap.active = false;
                 changeTileType(x, y, ".");
+                reward = calculateTrapReward(trap.disarm);
                 resolveTrapEncounter(trap, trapId, "disarmed", trapDescription, trapOptions, trapWindow);
-                adventureLogHandler.appendSuccessfulMessage("You disarmed the trap. You gained " + trap.reward.pollen + " pollen grains.");
+                adventureLogHandler.appendSuccessfulMessage("You disarmed the trap. You gained " + reward.pollen + " pollen grains.");
             } else {
                 applyEffect(trap.effect);
                 adventureLogHandler.appendFailMessage("You fail to disarm the trap.");
@@ -53,8 +56,6 @@ export function initTrap(trapId, x, y) {
 
 function resolveTrapEncounter(trap, trapId, status, trapDescription, trapOptions, trapWindow) {
     endEvent(trapId, status, trapDescription, trapOptions, trapWindow, "trap");
-    const reward = trap.reward;
-    let statChanger = new ChangeStats();
     statChanger.changeStats(reward);
     markEventSeen(trapId);
     gameData.isEventActive = false;
@@ -99,6 +100,13 @@ function applyEffect(effect) {
             statChanger.changeStats(effect);
             adventureLogHandler.appendEventResolutionMessage(effect);
         }
+    }
+}
+
+function calculateTrapReward(disarm) {
+    let quantity = Math.floor(Math.random() * disarm) + 1;
+    return {
+        "pollen": quantity
     }
 }
 
