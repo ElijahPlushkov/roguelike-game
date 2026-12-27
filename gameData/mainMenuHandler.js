@@ -1,7 +1,7 @@
-import {loadGame} from "./loadGame.js";
-import {initEvent} from "./eventHandler.js";
-import {markEventSeen} from "./helperFunctions.js";
-import {initializeGame, initializeMovement} from "./mainHandler.js";
+import { loadGame } from "./loadGame.js";
+import { initEvent } from "./eventHandler.js";
+import { markEventSeen } from "./helperFunctions.js";
+import { initializeGame, initializeMovement } from "./mainHandler.js";
 
 const newGameMenu = document.getElementById("newGameMenu");
 const loadGameButtonMenu = document.getElementById("loadGameMenu");
@@ -53,4 +53,5 @@ function quitGame() {
 function exitToMainMenu() {
     gameView.classList.add("hidden");
     mainMenu.classList.remove("hidden");
+    window.location.reload();
 }

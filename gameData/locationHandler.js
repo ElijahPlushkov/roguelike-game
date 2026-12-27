@@ -69,7 +69,6 @@ export function loadDungeon(id) {
 }
 
 export function exitDungeon(id, spawnPosition) {
-    // locationName.textContent = "Chyceen Borderlands";
     parseLevelData(id, spawnPosition);
 }
 

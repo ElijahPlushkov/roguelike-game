@@ -161,7 +161,7 @@ export const dialogueData =   {
                 "key": "slay"
             },
             {
-                "label": "Lady Butterfly tasked me to deal with you.",
+                "label": "Lady Lussia del Rexio tasked me to deal with you.",
                 "key": "lady"
             },
             {
@@ -199,8 +199,8 @@ export const dialogueData =   {
                 "label": "Indeed it sounds unusual. I need to investigate this.",
                 "key": "agreeInvestigate",
                 "quest": {
-                    "id": "ants-and-queens",
-                    "state": "spider-request"
+                    "id": "spider-threats",
+                    "state": "mercy",
                 }
             },
             {
@@ -212,7 +212,7 @@ export const dialogueData =   {
                 }
             },
             {
-                "label": "Lady Butterfly tasked me to deal with you.",
+                "label": "Lady Lussia del Rexio tasked me to deal with you.",
                 "key": "lady"
             },
         ]
@@ -225,11 +225,7 @@ export const dialogueData =   {
         "options": [
             {
                 "label": "On my way.",
-                "key": "investigate",
-                "quest": {
-                    "id": "spider-threats",
-                    "state": "mercy",
-                }
+                "key": "investigate"
             }
         ]
     },

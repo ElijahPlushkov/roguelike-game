@@ -5,11 +5,11 @@ export const questData = {
     "states": [
         {
             "id": "start",
-            "description": "Lady Butterfly asked you to execute the local spider who is hunting the ants from the nearby colony."
+            "description": "Lady Lussia del Rexio asked you to execute the local spider who is hunting the ants from the nearby colony."
         },
         {
             "id": "mercy",
-            "description": "You have decided to take mercy on Heildin the Wise.",
+            "description": "You have decided to take mercy on Heildin the Wise. He is anxious about a certain shapeshifter from his winter dreams. He asks you to investigate the strange behavior of the ants from the nearby colony.",
         },
         {
             "id": "execute",
@@ -17,7 +17,7 @@ export const questData = {
         },
         {
             "id": "spider-escapes",
-            "description": "Heildin the Wise escaped you.",
+            "description": "Heildin the Wise has escaped you. You have a strong feeling you will meet again.",
         }
     ]
 }
