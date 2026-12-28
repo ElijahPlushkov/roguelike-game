@@ -1,7 +1,7 @@
 import {
     gameData,
     displayCurrentHealth,
-    combatWindow, combatLog, displayPollen, armorRateModifier, agilityModifier, playerCoordinates, dungeonWindow
+    combatWindow, combatLog, armorRateModifier, agilityModifier, playerCoordinates, dungeonWindow
 } from "./data/gameData.js";
 import { endEvent, markEventSeen } from "./helperFunctions.js";
 import { ChangeStats } from "./ChangeStats.js";
@@ -13,6 +13,7 @@ import { changeTileType } from "./mapHandler.js";
 import { npcDialogueWindowDescription, npcDialogueWindowOptions, npcBox, registerNpcDeath } from "./npcHandler.js";
 import { eventWindow } from "./eventHandler.js";
 import { PrayerBook } from "./PrayerBook.js";
+import { decreaseFactionReputation } from "./factionHandler.js";
 
 export class Combat {
 
@@ -78,6 +79,7 @@ export class Combat {
             this.resolveCombat(this.enemy.difficulty, this.enemy.name);
             endEvent(this.enemyId, true, npcDialogueWindowDescription, npcDialogueWindowOptions, npcBox, "combat", this.script);
             registerNpcDeath(this.enemyId);
+            decreaseFactionReputation(this.enemyId);
         } else {
             this.resolveCombat(this.enemy.difficulty, this.enemy.race);
             endEvent(this.enemyId, true, null, null, combatWindow, "combat", this.script);

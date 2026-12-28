@@ -5,8 +5,11 @@ import { npcData as ahRuhnAntShaman } from "./ah-ruhn-ant-shaman.js";
 import { npcData as antColAsaLa } from "./ant-col-asa-la.js";
 import { npcData as agraWarchief} from "./agra-warchief.js";
 import { npcData as muaRanuAntQueen } from "./mua-ranu-ant-queen.js";
-import { npcData as antColonyTrader } from "./ant-colony-trader.js"
-import { npcData as cindelGuattaFirstKingdomSiteHunter } from "./cindel-guatta-first-kingdom-site-hunter.js"
+import { npcData as antColonyTrader } from "./ant-colony-trader.js";
+import { npcData as cindelGuattaFirstKingdomSiteHunter } from "./cindel-guatta-first-kingdom-site-hunter.js";
+import { npcData as castleBrandonSharpshooterApterus} from "./castle-brandon-sharpshooter-apterus.js";
+import { npcData as castleBrandonWrightPyrhus } from "./castle-brandon-wright-pyrhus.js";
+import { npcData as castleBrandonPriestCoris } from "./castle-brandon-priest-coris.js";
 
 export const npcRegistry = {
     "heildin-wise-spider": heildinWiseSpider,
@@ -17,7 +20,10 @@ export const npcRegistry = {
     "agra-warchief": agraWarchief,
     "mua-ranu-ant-queen": muaRanuAntQueen,
     "ant-colony-trader": antColonyTrader,
-    "cindel-guatta-first-kingdom-site-hunter": cindelGuattaFirstKingdomSiteHunter
+    "cindel-guatta-first-kingdom-site-hunter": cindelGuattaFirstKingdomSiteHunter,
+    "castle-brandon-sharpshooter-apterus": castleBrandonSharpshooterApterus,
+    "castle-brandon-wright-pyrhus": castleBrandonWrightPyrhus,
+    "castle-brandon-priest-coris": castleBrandonPriestCoris
 }
 export function getNpc(id) {
     const npc = npcRegistry[id];

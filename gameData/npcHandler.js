@@ -3,6 +3,7 @@ import { initDialogue } from "./dialogueHandler.js";
 import { initCombat } from "./combatHandler.js";
 import { getNpc, npcRegistry } from "./data/npcData/npcDataManager.js";
 import { changeTileType } from "./mapHandler.js";
+import { checkFactionReputation } from "./factionHandler.js";
 
 export const npcBox = document.querySelector(".npc-box");
 
@@ -27,36 +28,40 @@ export function initNpc(id, coordinates) {
         return;
     }
 
-    npcBox.classList.toggle("hidden");
+    if (checkFactionReputation(npc.faction)) {
+        initCombat(npc.id, "npc", coordinates);
+    } else {
+        npcBox.classList.toggle("hidden");
 
-    npcDialogueWindowDescription.textContent = npc.characterDescription;
-    npcDialogueWindowDescription.className = "event-text-color";
+        npcDialogueWindowDescription.textContent = npc.characterDescription;
+        npcDialogueWindowDescription.className = "event-text-color";
 
-    npcDialogueWindowOptions.innerHTML = "";
+        npcDialogueWindowOptions.innerHTML = "";
 
-    npcPersonalInfoName.textContent = "NAME: " + npc.name;
-    npcPersonalInfoRace.textContent = "RACE: " + npc.race;
-    npcPersonalInfoDisposition.textContent = "DISPOSITION: " + npc.disposition + "/100";
-    npcPersonalInfoFaction.textContent = "FACTION: " + npc.faction;
+        npcPersonalInfoName.textContent = "NAME: " + npc.name;
+        npcPersonalInfoRace.textContent = "RACE: " + npc.race;
+        npcPersonalInfoDisposition.textContent = "DISPOSITION: " + npc.disposition + "/100";
+        npcPersonalInfoFaction.textContent = "FACTION: " + npc.faction;
 
-    npc.interactionOptions.forEach(option => {
-        const button = document.createElement("button");
-        button.textContent = option.label;
-        button.className = "option-button";
-        npcDialogueWindowOptions.appendChild(button);
+        npc.interactionOptions.forEach(option => {
+            const button = document.createElement("button");
+            button.textContent = option.label;
+            button.className = "option-button";
+            npcDialogueWindowOptions.appendChild(button);
 
-        button.addEventListener("click", () => {
-            if (button.textContent === "Talk.") {
-                let npcDialogue = npc.dialogue;
-                initDialogue(npcDialogue, null, "npc");
-            }
-            if (button.textContent === "Fight.") {
-                initCombat(npc.id, "npc", coordinates);
-            }
-        })
-    });
+            button.addEventListener("click", () => {
+                if (button.textContent === "Talk.") {
+                    let npcDialogue = npc.dialogue;
+                    initDialogue(npcDialogue, null, "npc");
+                }
+                if (button.textContent === "Fight.") {
+                    initCombat(npc.id, "npc", coordinates);
+                }
+            })
+        });
 
-    npcDialogueWindowOptions.appendChild(createFarewellButton());
+        npcDialogueWindowOptions.appendChild(createFarewellButton());
+    }
 }
 
 function createFarewellButton() {

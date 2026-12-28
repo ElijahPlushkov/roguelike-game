@@ -17,21 +17,21 @@ export const gameData = {
     currentLocation: "",
 
     playerCharacteristics: {
-        reputation: 5,
-        might: 5,
-        prayer: 5,
-        agility: 5
+        reputation: 100,
+        might: 100,
+        prayer: 100,
+        agility: 100
     },
 
     pollen: 20,
 
     prayers: ["modus-domini", "divina-intervention", "acid-arrow", "sound-wave"],
 
-    health: 20,
-    currentHealth: 20,
-    mysticism: 20,
-    currentMysticism: 20,
-    willpower: 5,
+    health: 100,
+    currentHealth: 100,
+    mysticism: 100,
+    currentMysticism: 100,
+    willpower: 100,
     statusEffects: 'none',
 
     weapon: 'oak-spear',

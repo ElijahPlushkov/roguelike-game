@@ -107,6 +107,21 @@ export const weaponData = {
             }
         },
         {
+            "name": "Stone Hammer",
+            "id": "stone-hammer",
+            "type": "blunt",
+            "enchantment": "none",
+            "durability": 130,
+            "weight": 6,
+            "value": 25,
+            "attackTypes": {
+                "chop": 5,
+                "slash": 1,
+                "thrust": 1,
+                "ranged": 0
+            }
+        },
+        {
             "name": "Wing Bane",
             "id": "wing-bane",
             "type": "spear",
@@ -179,6 +194,21 @@ export const weaponData = {
                 "slash": 0,
                 "thrust": 0,
                 "ranged": 3
+            }
+        },
+        {
+            "name": "Birch Bow",
+            "id": "birch-bow",
+            "type": "ranged",
+            "enchantment": "fire",
+            "durability": 75,
+            "weight": 2,
+            "value": 50,
+            "attackTypes": {
+                "chop": 0,
+                "slash": 0,
+                "thrust": 0,
+                "ranged": 7
             }
         },
         {

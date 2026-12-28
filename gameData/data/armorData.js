@@ -65,6 +65,17 @@ export const armorData = 	{
             "value": 75
         },
         {
+            "name": "Cork Cuirass",
+            "id": "cork-cuirass",
+            "armorRate": 2,
+            "type": "light",
+            "effect": "none",
+            "enchantment": "none",
+            "durability": 70,
+            "weight": 2,
+            "value": 100
+        },
+        {
             "name": "Cotton Robe",
             "id": "cotton-robe",
             "armorRate": 0,
