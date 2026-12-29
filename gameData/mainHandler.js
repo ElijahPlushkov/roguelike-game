@@ -13,7 +13,7 @@ import { saveGame } from "./saveGame.js";
 import { loadGame } from "./loadGame.js";
 import { QuestJournalUpdater } from "./QuestJournalUpdater.js";
 import { handleDeath } from "./deathHandler.js";
-import { handleDungeonAccess, exitDungeon } from "./locationHandler.js";
+import { handleLocationAccess, changeLocation } from "./locationHandler.js";
 import { AdventureLog } from "./AdventureLog.js";
 import { initTrap, isTrapDetected } from "./trapHandler.js";
 import { displayStaticEvent, removeStaticEvent } from "./staticEventsHandler.js";
@@ -126,7 +126,7 @@ function  findAllEvents() {
         ...(levelData.tileData.enemies || []),
         ...(levelData.tileData.npcs || []),
         ...(levelData.tileData.locations || []),
-        ...(levelData.tileData.locationExit || []),
+        ...(levelData.tileData.transitionDoors || []),
         ...(levelData.tileData.traps || []),
         ...(levelData.tileData.staticEvents || []),
         ...(levelData.tileData.activators || []),
@@ -159,9 +159,6 @@ function scanSurroundingsForDangers(x, y) {
 }
 
 function checkForAnyEvent(x, y) {
-    let spawnPosition; // player position after exiting a location
-    let exitTo; // location id
-
     const newEvent = findAllEvents().find(event => event.x === x && event.y === y);
 
     if (newEvent) {
@@ -198,14 +195,14 @@ function checkForAnyEvent(x, y) {
         }
 
         if (newEvent.type === "location") {
-            spawnPosition = {x: newEvent.x, y: newEvent.y};
             const locationId = newEvent.id;
-            handleDungeonAccess(locationId, {x: newEvent.x, y: newEvent.y});
+            handleLocationAccess(locationId, {x: newEvent.x, y: newEvent.y});
         }
 
-        if (newEvent.type === "locationExit") {
-            exitTo = newEvent.exitTo;
-            exitDungeon(exitTo, spawnPosition);
+        if (newEvent.type === "transitionDoor") {
+            let transitionTo = newEvent.transitionTo;
+            let spawnPosition = newEvent.spawnPosition;
+            changeLocation(transitionTo, spawnPosition);
         }
 
         if (newEvent.type === "trap") {

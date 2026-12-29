@@ -22,6 +22,7 @@ import { updateCurrentTrapStatuses } from "./trapHandler.js";
 import { updateCurrentDoorStatus } from "./doorHandler.js";
 import { updateCurrentSpecialEventStatus } from "./specialEventsHandler.js";
 import { updateCurrentNpcStatus } from "./npcHandler.js";
+import { updateCurrentFactionStatuses } from "./factionHandler.js";
 
 const adventureLogHandler = new AdventureLog();
 
@@ -56,6 +57,7 @@ export async function loadGame() {
         updatePlayerHealthAndMysticism();
         updatePlayerCurrentHealthAndMysticism();
         updateCurrentSpecialEventStatus();
+        updateCurrentFactionStatuses();
         let loadedX = gameData.playerCoordinates.x;
         let loadedY = gameData.playerCoordinates.y;
 

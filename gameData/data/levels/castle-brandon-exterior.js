@@ -11,12 +11,27 @@ export const locationData = {
         "y": 12
     },
     "tileData": {
-        "locationExit": [
+        "transitionDoors": [
             {
-                "type": "locationExit",
+                "type": "transitionDoor",
                 "x": 2,
                 "y": 12,
-                "exitTo": "chyceen-borderlands"
+                "transitionTo": "chyceen-borderlands",
+                "spawnPosition": {x: 14, y: 6}
+            },
+            {
+                "type": "transitionDoor",
+                "x": 48,
+                "y": 12,
+                "transitionTo": "chyceen-borderlands",
+                "spawnPosition": {x: 14, y: 6}
+            },
+            {
+                "type": "transitionDoor",
+                "x": 24,
+                "y": 8,
+                "transitionTo": "castle-brandon-keep",
+                "spawnPosition": {x: 24, y: 8}
             }
         ],
         "npcs": [

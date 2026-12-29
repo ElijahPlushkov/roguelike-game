@@ -11,7 +11,7 @@
        "y": 0
     },
     "tileData": {
-        "locationExit": [],
+        "transitionDoors": [],
         "npcs": [],
         "dialogues": [],
         "events": [],

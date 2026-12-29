@@ -3,6 +3,7 @@ import { locationData as spiderLair } from './spider-lair.js';
 import { locationData as antColony } from './ant-colony.js';
 import { locationData as firstKingdomSite } from './first-kingdom-site.js'
 import { locationData as castleBrandonExterior } from "./castle-brandon-exterior.js";
+import { locationData as castleBrandonKeep } from "./castle-brandon-keep.js"
 import { gameData } from "../gameData.js";
 
 const locationRegistry = {
@@ -10,7 +11,8 @@ const locationRegistry = {
     "spider-lair": spiderLair,
     "ant-colony": antColony,
     "first-kingdom-site": firstKingdomSite,
-    "castle-brandon-exterior": castleBrandonExterior
+    "castle-brandon-exterior": castleBrandonExterior,
+    "castle-brandon-keep": castleBrandonKeep
 };
 
 export function getLocation(id) {

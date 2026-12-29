@@ -69,9 +69,9 @@ export const locationData = {
         "y": 3
     },
     "tileData": {
-        "locationExit": [
+        "transitionDoors": [
             {
-                "type": "locationExit",
+                "type": "transitionDoors",
                 "x": 34,
                 "y": 3,
                 "exitTo": "chyceen-borderlands"

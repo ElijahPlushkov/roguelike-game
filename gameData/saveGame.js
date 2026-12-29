@@ -7,6 +7,7 @@ import { saveCurrentTrapStatuses } from "./trapHandler.js";
 import { saveCurrentDoorStatus } from "./doorHandler.js";
 import { saveCurrentSpecialEventStatus } from "./specialEventsHandler.js";
 import { saveCurrentNpcStatus } from "./npcHandler.js";
+import { saveCurrentFactionStatuses } from "./factionHandler.js";
 
 const adventureLogHandler = new AdventureLog();
 
@@ -26,6 +27,7 @@ export async function saveGame() {
         saveHealthAndMysticism();
         saveCurrentHealthAndMysticism();
         saveCurrentSpecialEventStatus();
+        saveCurrentFactionStatuses();
         await window.api.saveGame(gameData);
         adventureLogHandler.appendSuccessfulMessage("Game saved.");
     } catch (err) {

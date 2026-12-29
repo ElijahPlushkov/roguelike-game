@@ -15,7 +15,7 @@ let fightGuardianBtn = dungeonWindow.querySelector(".fight-guardian");
 let unlockBtn = dungeonWindow.querySelector(".unlock-button");
 let bashBtn = dungeonWindow.querySelector(".bash-button");
 
-export function handleDungeonAccess(id, locationCoordinates) {
+export function handleLocationAccess(id, locationCoordinates) {
     gameData.isEventActive = true;
     dungeonWindow.classList.remove("hidden");
     let location = getLocation(id);
@@ -33,7 +33,7 @@ export function handleDungeonAccess(id, locationCoordinates) {
     yesBtn.onclick = () => {
         gameData.isEventActive = false;
         dungeonWindow.classList.add("hidden");
-        loadDungeon(id);
+        loadLocation(id);
     };
 
     noBtn.onclick = () => {
@@ -65,11 +65,11 @@ export function handleDungeonAccess(id, locationCoordinates) {
     }
 }
 
-export function loadDungeon(id) {
+export function loadLocation(id) {
     parseLevelData(id);
 }
 
-export function exitDungeon(id, spawnPosition) {
+export function changeLocation(id, spawnPosition) {
     parseLevelData(id, spawnPosition);
 }
 

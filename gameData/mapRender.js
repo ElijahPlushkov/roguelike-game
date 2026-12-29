@@ -150,7 +150,7 @@ function drawTiles(tile, x, y, tileType) {
             case "⩍":
                 // tile.classList.add("");
                 tile.textContent = "⩍";
-                tile.dataset.type = "exit";
+                tile.dataset.type = "door";
                 tile.dataset.walkable = true;
                 break;
             case "▣":

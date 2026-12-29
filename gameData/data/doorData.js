@@ -178,14 +178,14 @@ export const doorData = {
             "id": "castle-brandon-entrance-east",
             "type": "door",
             "tileType": "door",
-            "requirements": {
-                "anyOf": [
-                    {
-                        "id": "",
-                        "": true
-                    }
-                ]
-            },
+            // "requirements": {
+            //     "anyOf": [
+            //         {
+            //             "id": "",
+            //             "": true
+            //         }
+            //     ]
+            // },
             "rejection": "",
             "description": "You see an imposing castle gate that can only be opened from the inside."
         },

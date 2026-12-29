@@ -13,6 +13,7 @@ export const gameData = {
     currentDoorStatuses: [],
     currentNpcStatuses: [],
     currentSpecialEventStatuses: [],
+    currentFactionStatuses: [],
 
     currentLocation: "",
 
