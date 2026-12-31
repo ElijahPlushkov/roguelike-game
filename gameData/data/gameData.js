@@ -24,7 +24,7 @@ export const gameData = {
         agility: 100
     },
 
-    pollen: 20,
+    pollen: 100,
 
     prayers: ["modus-domini", "divina-intervention", "acid-arrow", "sound-wave"],
 

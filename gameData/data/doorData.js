@@ -163,14 +163,50 @@ export const doorData = {
             "id": "castle-brandon-entrance-west",
             "type": "door",
             "tileType": "door",
-            // "requirements": {
-            //     "anyOf": [
-            //         {
-            //             "id": "",
-            //             "": true
-            //         }
-            //     ]
-            // },
+            "requirements": {
+                "anyOf": [
+                    {
+                        "id": "castle-brandon-warden-nemeus-dialogue",
+                        "dialogueOutcome": "willPay"
+                    },
+                    {
+                        "id": "castle-brandon-warden-nemeus-dialogue",
+                        "dialogueOutcome": "howCanIKnow"
+                    },
+                    {
+                        "id": "castle-brandon-warden-nemeus-dialogue",
+                        "dialogueOutcome": "freePassage"
+                    },
+                    {
+                        "id": "castle-brandon-warden-nemeus-dialogue",
+                        "dialogueOutcome": "payLess"
+                    },
+                    {
+                        "id": "castle-brandon-warden-nemeus-dialogue",
+                        "dialogueOutcome": "meetMarshal"
+                    },
+                    {
+                        "id": "castle-brandon-warden-nemeus-dialogue",
+                        "dialogueOutcome": "politeOutcome"
+                    },
+                    {
+                        "id": "castle-brandon-warden-nemeus-dialogue",
+                        "dialogueOutcome": "peasantStutter"
+                    },
+                    {
+                        "id": "castle-brandon-warden-nemeus-dialogue",
+                        "dialogueOutcome": "putHeadOnSpear"
+                    },
+                    {
+                        "id": "castle-brandon-warden-nemeus-dialogue",
+                        "dialogueOutcome": "joking"
+                    },
+                    {
+                        "id": "castle-brandon-warden-nemeus-dialogue",
+                        "dialogueOutcome": "rudeOutcome"
+                    }
+                ]
+            },
             "rejection": "",
             "description": "You see an imposing castle gate that can only be opened from the inside."
         },
@@ -178,14 +214,50 @@ export const doorData = {
             "id": "castle-brandon-entrance-east",
             "type": "door",
             "tileType": "door",
-            // "requirements": {
-            //     "anyOf": [
-            //         {
-            //             "id": "",
-            //             "": true
-            //         }
-            //     ]
-            // },
+            "requirements": {
+                "anyOf": [
+                    {
+                        "id": "castle-brandon-warden-nemeus-dialogue",
+                        "dialogueOutcome": "willPay"
+                    },
+                    {
+                        "id": "castle-brandon-warden-nemeus-dialogue",
+                        "dialogueOutcome": "howCanIKnow"
+                    },
+                    {
+                        "id": "castle-brandon-warden-nemeus-dialogue",
+                        "dialogueOutcome": "freePassage"
+                    },
+                    {
+                        "id": "castle-brandon-warden-nemeus-dialogue",
+                        "dialogueOutcome": "payLess"
+                    },
+                    {
+                        "id": "castle-brandon-warden-nemeus-dialogue",
+                        "dialogueOutcome": "meetMarshal"
+                    },
+                    {
+                        "id": "castle-brandon-warden-nemeus-dialogue",
+                        "dialogueOutcome": "politeOutcome"
+                    },
+                    {
+                        "id": "castle-brandon-warden-nemeus-dialogue",
+                        "dialogueOutcome": "peasantStutter"
+                    },
+                    {
+                        "id": "castle-brandon-warden-nemeus-dialogue",
+                        "dialogueOutcome": "putHeadOnSpear"
+                    },
+                    {
+                        "id": "castle-brandon-warden-nemeus-dialogue",
+                        "dialogueOutcome": "joking"
+                    },
+                    {
+                        "id": "castle-brandon-warden-nemeus-dialogue",
+                        "dialogueOutcome": "rudeOutcome"
+                    }
+                ]
+            },
             "rejection": "",
             "description": "You see an imposing castle gate that can only be opened from the inside."
         },

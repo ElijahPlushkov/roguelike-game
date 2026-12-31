@@ -42,4 +42,20 @@ export class ChangeStats {
             player.setAgility(gameData.playerCharacteristics.agility);
         }
     }
+
+    isStatEnough(characteristic) {
+        for (const [key, value] of Object.entries(characteristic)) {
+            if (key === "pollen") {
+                return player.getPollen() >= value;
+            } else if (key === "might") {
+                return player.getMight() >= value;
+            } else if (key === "reputation") {
+                return player.getReputation() >= value;
+            } else if (key === "prayer") {
+                return player.getPrayer() >= value;
+            } else if (key === "agility") {
+                return player.getAgility() >= value;
+            }
+        }
+    }
 }

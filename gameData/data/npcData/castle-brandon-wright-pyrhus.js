@@ -2,7 +2,7 @@ export const npcData = {
     "id": "castle-brandon-wright-pyrhus",
     "name": "Pyrhus Armstrong",
     "race": "fire bug",
-    "coordinates": {x: 15, y: 10},
+    "coordinates": {x: 15, y: 9},
     "tileImage": "",
     "characteristics": {
         "might": 11,

@@ -150,13 +150,19 @@ function drawTiles(tile, x, y, tileType) {
             case "⩍":
                 // tile.classList.add("");
                 tile.textContent = "⩍";
-                tile.dataset.type = "door";
+                tile.dataset.type = "gate";
                 tile.dataset.walkable = true;
                 break;
             case "▣":
-                // tile.classList.add("");
-                tile.textContent = "▣";
+                tile.classList.add("chest");
+                // tile.textContent = "▣";
                 tile.dataset.type = "chest";
+                tile.dataset.walkable = true;
+                break;
+            case "⊠":
+                // tile.classList.add("");
+                tile.textContent = "⊠";
+                tile.dataset.type = "workbench";
                 tile.dataset.walkable = true;
                 break;
             case "⁜":
@@ -205,6 +211,12 @@ function drawTiles(tile, x, y, tileType) {
                 tile.classList.add("dirt");
                 tile.textContent = "*";
                 tile.dataset.type = "moss";
+                tile.dataset.walkable = true;
+                break;
+            case "⁂":
+                tile.classList.add("grass");
+                // tile.textContent = "*";
+                tile.dataset.type = "grass";
                 tile.dataset.walkable = true;
                 break;
             case "▢":

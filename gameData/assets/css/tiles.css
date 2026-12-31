@@ -42,6 +42,10 @@
     background-color: var(--dirt-tile);
 }
 
+.grass {
+    background-image: url("../tileImages/grass-tile.png");
+}
+
 .boulder {
     background-color: var(--boulder-tile);
 }
@@ -76,6 +80,10 @@
 .enemy {
     background-color: var(--enemy-tile);
     background-image: url("../tileImages/enemy-tile.png");
+}
+
+.chest {
+    background-image: url("../tileImages/chest-tile.png");
 }
 
 .item {

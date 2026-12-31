@@ -10,6 +10,7 @@ import { dialogueData as muaRanuAntQueenDialogue } from "./mua-ranu-ant-queen-di
 import { dialogueData as butterflyEncounter1 } from "./butterfly-encounter-1.js";
 import { dialogueData as firstKingdomFortHunterEncounter } from "./first-kingdom-fort-hunter-encounter.js";
 import { dialogueData as cindelGuattaFirstKingdomSiteHunterDialogue } from "./cindel-guatta-first-kingdom-site-hunter-dialogue.js";
+import { dialogueData as castleBrandonWardenNemeusDialogue } from "./castle-brandon-warden-nemeus-dialogue.js"
 
 const dialogueRegistry = {
     //borderlands
@@ -27,7 +28,9 @@ const dialogueRegistry = {
     "mua-ranu-ant-queen-dialogue": muaRanuAntQueenDialogue,
     //first-kingdom-fort
     "first-kingdom-fort-hunter-encounter": firstKingdomFortHunterEncounter,
-    "cindel-guatta-first-kingdom-site-hunter-dialogue": cindelGuattaFirstKingdomSiteHunterDialogue
+    "cindel-guatta-first-kingdom-site-hunter-dialogue": cindelGuattaFirstKingdomSiteHunterDialogue,
+    //castle brandon
+    "castle-brandon-warden-nemeus-dialogue": castleBrandonWardenNemeusDialogue
 }
 
 export function getDialogue(id) {

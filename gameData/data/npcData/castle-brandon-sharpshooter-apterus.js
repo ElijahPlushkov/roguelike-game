@@ -2,7 +2,7 @@ export const npcData = {
     "id": "castle-brandon-sharpshooter-apterus",
     "name": "Apterus",
     "race": "fire bug",
-    "coordinates": {x: 10, y: 12},
+    "coordinates": {x: 10, y: 11},
     "tileImage": "",
     "characteristics": {
         "might": 8,

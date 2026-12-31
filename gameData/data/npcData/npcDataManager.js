@@ -10,6 +10,7 @@ import { npcData as cindelGuattaFirstKingdomSiteHunter } from "./cindel-guatta-f
 import { npcData as castleBrandonSharpshooterApterus} from "./castle-brandon-sharpshooter-apterus.js";
 import { npcData as castleBrandonWrightPyrhus } from "./castle-brandon-wright-pyrhus.js";
 import { npcData as castleBrandonPriestCoris } from "./castle-brandon-priest-coris.js";
+import { npcData as castleBrandonWardenNemeus } from "./castle-brandon-warden-nemeus.js";
 
 export const npcRegistry = {
     "heildin-wise-spider": heildinWiseSpider,
@@ -23,7 +24,8 @@ export const npcRegistry = {
     "cindel-guatta-first-kingdom-site-hunter": cindelGuattaFirstKingdomSiteHunter,
     "castle-brandon-sharpshooter-apterus": castleBrandonSharpshooterApterus,
     "castle-brandon-wright-pyrhus": castleBrandonWrightPyrhus,
-    "castle-brandon-priest-coris": castleBrandonPriestCoris
+    "castle-brandon-priest-coris": castleBrandonPriestCoris,
+    "castle-brandon-warden-nemeus": castleBrandonWardenNemeus
 }
 export function getNpc(id) {
     const npc = npcRegistry[id];

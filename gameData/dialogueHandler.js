@@ -10,6 +10,7 @@ import { getDialogue } from "./data/dialogueData/dialogueDataManager.js";
 
 const adventureLogHandler = new AdventureLog();
 const journalUpdater = new QuestJournalUpdater();
+const statChanger = new ChangeStats();
 
 const dialogueWindowElement = document.querySelector(".dialogue-box");
 const dialogueDescriptionElement = document.querySelector(".dialogue-description");
@@ -92,7 +93,6 @@ export function initDialogue(dialogueId, stateKey, dialogueSource = null) {
 
                 // if an option has a reward or debuff
                 if (option.characteristics) {
-                    let statChanger = new ChangeStats();
                     statChanger.changeStats(option.characteristics);
                     adventureLogHandler.appendEventResolutionMessage(option.characteristics);
                 }
@@ -125,6 +125,8 @@ export function initDialogue(dialogueId, stateKey, dialogueSource = null) {
     } else {
         const finalStateKey = stateKey || currentStateKey;
         const finalState = dialogue[finalStateKey];
+
+        console.log("Dialogue outcome: " + finalStateKey);
 
         if (!finalState) {
             console.error("Invalid final state:", finalStateKey);
@@ -212,6 +214,11 @@ function checkOptionConditions(optionConditions) {
             return false;
         }
     }
+
+    if (optionConditions.characteristic) {
+        return statChanger.isStatEnough(optionConditions.characteristic);
+    }
+
     return true;
 }
 

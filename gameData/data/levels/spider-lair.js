@@ -13,10 +13,11 @@ export const locationData = {
     "tileData": {
         "transitionDoors": [
             {
-                "type": "transitionDoors",
+                "type": "transitionDoor",
                 "x": 12,
                 "y": 7,
-                "exitTo": "chyceen-borderlands"
+                "transitionTo": "chyceen-borderlands",
+                "spawnPosition": {x: 12, y: 2}
             }
         ],
         "events": [
