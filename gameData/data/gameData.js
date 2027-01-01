@@ -1,7 +1,7 @@
 import { mapRender } from "../mapRender.js";
 import { getLocation } from './levels/locationDataManager.js';
 import { StationaryEnemy } from "../StationaryEnemy.js";
-import {initializePlayer} from "../playerInitialization.js";
+import { initializePlayer } from "../playerInitialization.js";
 
 export const gameData = {
     playerCoordinates: {x: 0, y: 1},
@@ -18,10 +18,11 @@ export const gameData = {
     currentLocation: "",
 
     playerCharacteristics: {
-        reputation: 100,
-        might: 100,
-        prayer: 100,
-        agility: 100
+        reputation: 8,
+        might: 8,
+        prayer: 8,
+        agility: 8,
+        luck: 8
     },
 
     pollen: 100,
@@ -64,6 +65,7 @@ export let player = initializePlayer(gameData.playerCharacteristics.might,
     gameData.playerCharacteristics.reputation,
     gameData.playerCharacteristics.prayer,
     gameData.playerCharacteristics.agility,
+    gameData.playerCharacteristics.luck,
     gameData.pollen,
     gameData.prayers,
     gameData.weapon,
@@ -84,9 +86,6 @@ displayMaxMysticism.textContent = player.getMysticism();
 const displayCurrentMysticism = document.querySelector(".current-mysticism");
 displayCurrentMysticism.textContent = player.getCurrentMysticism();
 
-const displayWillpower = document.querySelector(".current-willpower");
-displayWillpower.textContent = gameData.willpower;
-
 const displayMight = document.querySelector(".might-stat-value");
 displayMight.textContent = gameData.playerCharacteristics.might;
 
@@ -98,6 +97,9 @@ displayPrayer.textContent = gameData.playerCharacteristics.prayer;
 
 const displayAgility = document.querySelector(".agility-stat-value");
 displayAgility.textContent = gameData.playerCharacteristics.agility;
+
+const displayLuck = document.querySelector(".luck-stat-value");
+displayLuck.textContent = gameData.playerCharacteristics.luck;
 
 const displayPollen = document.querySelector(".pollen-stat-value");
 displayPollen.textContent = gameData.pollen;
@@ -131,8 +133,8 @@ const specialMessageWindow = document.querySelector(".special-message-box");
 const specialMessageDescription = document.querySelector(".special-message-description");
 const specialMessageOptions = document.querySelector(".special-message-options");
 
-export { displayMaxHealth, displayCurrentHealth, displayMaxMysticism, displayCurrentMysticism, displayWillpower,
-    displayReputation, displayMight, displayPrayer, displayAgility, displayPollen, displayArmorRate, armorRateModifier,
+export { displayMaxHealth, displayCurrentHealth, displayMaxMysticism, displayCurrentMysticism,
+    displayReputation, displayMight, displayPrayer, displayAgility, displayLuck, displayPollen, displayArmorRate, armorRateModifier,
     armorType,
     agilityModifier,
     journalWindow, journalClose, combatWindow, combatLog, dungeonWindow,

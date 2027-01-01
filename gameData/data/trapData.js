@@ -7,39 +7,24 @@ export let trapData = {
             "type": "trap",
             "active": true,
             "detected": false,
-            "disarm": 2,
-            "requirements": {
-                "prayer": 2
-            },
-            "effect": {
-                "health": 3
-            }
+            "difficulty": "harmless",
+            "damageType": "physical"
         },
         {
             "id": "ant-col-trap-2",
             "type": "trap",
             "active": true,
             "detected": false,
-            "disarm": 4,
-            "requirements": {
-                "prayer": 4
-            },
-            "effect": {
-                "mysticism": 5
-            }
+            "difficulty": "harmless",
+            "damageType": "magical"
         },
         {
             "id": "ant-col-trap-3",
             "type": "trap",
             "active": true,
             "detected": false,
-            "disarm": 4,
-            "requirements": {
-                "prayer": 4
-            },
-            "effect": {
-                "might": -1
-            }
+            "difficulty": "weak",
+            "damageType": "curse"
         },
         //first-kingdom-site
         {
@@ -47,26 +32,16 @@ export let trapData = {
             "type": "trap",
             "active": true,
             "detected": false,
-            "disarm": 3,
-            "requirements": {
-                "prayer": 3
-            },
-            "effect": {
-                "health": 8
-            }
+            "difficulty": "weak",
+            "damageType": "physical"
         },
         {
             "id": "first-kingdom-site-trap-2",
             "type": "trap",
             "active": true,
             "detected": false,
-            "disarm": 5,
-            "requirements": {
-                "prayer": 5
-            },
-            "effect": {
-                "health": 10
-            }
+            "difficulty": "weak",
+            "damageType": "physical"
         },
         {
             "id": "first-kingdom-site-trap-3",
@@ -74,12 +49,8 @@ export let trapData = {
             "active": true,
             "detected": false,
             "disarm": 5,
-            "requirements": {
-                "prayer": 5
-            },
-            "effect": {
-                "health": 11
-            }
+            "difficulty": "weak",
+            "damageType": "magical"
         }
     ]
 }

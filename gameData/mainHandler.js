@@ -207,7 +207,11 @@ function checkForAnyEvent(x, y) {
 
         if (newEvent.type === "trap") {
             const trapId = newEvent.id;
-            initTrap(trapId, x, y);
+            if (!hasSeenEvent(trapId)) {
+                initTrap(trapId, x, y);
+            } else {
+                return
+            }
         }
 
         if (newEvent.type === "staticEvent") {

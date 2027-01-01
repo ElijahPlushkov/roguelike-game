@@ -1,4 +1,3 @@
-import { ChangeAttributes } from "./ChangeAttributes.js";
 import { armorData } from "./data/armorData.js";
 import { weaponData } from "./data/weaponData.js";
 import { shieldData } from "./data/shieldData.js";
@@ -24,6 +23,7 @@ export class Player {
     reputation = 0;
     prayer = 0;
     agility = 0;
+    luck = 0;
     pollen = 0;
 
     prayers = [];
@@ -34,7 +34,7 @@ export class Player {
 
     ammunition = 0;
 
-    constructor(might, reputation, prayer, agility, pollen, prayers, weaponId, armorId, shieldId, rangedWeaponId, ammunition) {
+    constructor(might, reputation, prayer, agility, luck, pollen, prayers, weaponId, armorId, shieldId, rangedWeaponId, ammunition) {
         this.health = this.BASE_HEALTH * this.HEALTH_MODIFIER;
         this.currentHealth = this.health;
         this.mysticism = this.BASE_MYSTICISM * this.MYSTICISM_MODIFIER;
@@ -45,6 +45,7 @@ export class Player {
         this.reputation = reputation;
         this.prayer = prayer;
         this.agility = agility;
+        this.luck = luck;
         this.pollen = pollen;
 
         this.weapon = this.setWeapon(weaponId);
@@ -72,6 +73,10 @@ export class Player {
 
     setAgility(newValue) {
         this.agility = newValue;
+    }
+
+    setLuck(newValue) {
+        this.luck = newValue;
     }
 
     setPollen(newValue) {
@@ -146,6 +151,10 @@ export class Player {
         return this.agility;
     }
 
+    getLuck() {
+        return this.luck;
+    }
+
     getHealth() {
         return this.health;
     }
@@ -180,10 +189,5 @@ export class Player {
 
     getPollen() {
         return this.pollen;
-    }
-
-    changeAttributes(stat) {
-        let attributeChanger = new ChangeAttributes();
-        attributeChanger.changeAttributes(stat);
     }
 }
