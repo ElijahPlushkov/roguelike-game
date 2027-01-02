@@ -10,6 +10,7 @@ import { dialogueData as muaRanuAntQueenDialogue } from "./mua-ranu-ant-queen-di
 import { dialogueData as butterflyEncounter1 } from "./butterfly-encounter-1.js";
 import { dialogueData as firstKingdomFortHunterEncounter } from "./first-kingdom-fort-hunter-encounter.js";
 import { dialogueData as cindelGuattaFirstKingdomSiteHunterDialogue } from "./cindel-guatta-first-kingdom-site-hunter-dialogue.js";
+import { dialogueData as caravanCampLaroStarDialogue } from "./caravan-camp-laro-star-dialogue.js";
 import { dialogueData as castleBrandonWardenNemeusDialogue } from "./castle-brandon-warden-nemeus-dialogue.js"
 
 const dialogueRegistry = {
@@ -29,6 +30,8 @@ const dialogueRegistry = {
     //first-kingdom-fort
     "first-kingdom-fort-hunter-encounter": firstKingdomFortHunterEncounter,
     "cindel-guatta-first-kingdom-site-hunter-dialogue": cindelGuattaFirstKingdomSiteHunterDialogue,
+    //caravan camp
+    "caravan-camp-laro-star-dialogue": caravanCampLaroStarDialogue,
     //castle brandon
     "castle-brandon-warden-nemeus-dialogue": castleBrandonWardenNemeusDialogue
 }

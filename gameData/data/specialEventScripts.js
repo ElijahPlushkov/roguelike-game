@@ -97,6 +97,11 @@ export function firstKingdomSitePriestSlain() {
     }
 }
 
+export function caravanCampLaroStarMerchantOutcomes() {
+
+}
+
+// collection quests
 export function antColonyAreInfectedAntsDefeated() {
     const requirements = [
         {id: "ant-col-diseased-ant-1", outcome: true},

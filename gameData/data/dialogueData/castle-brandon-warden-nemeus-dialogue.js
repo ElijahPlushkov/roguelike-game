@@ -87,6 +87,24 @@ export const dialogueData = {
             }
         ]
     },
+    // caravan negotiation
+    "caravanPassage": {
+        "description": "Yes, I d-do remember this s-s-stubborn merchant and his h-hideous centipede. He called us moneygrabbing goons and r-refused to pay. If you w-want to discuss it, please m-meet Marshal Ronek, our d-deeply re-repected leader.",
+        "options": [
+            {
+                "label": "Interesting. I want to meet your Marshal and pay the fine directly to him.",
+                "key": "meetMarshal"
+            },
+            {
+                "label": "It seems like you illegally appropriated this castle which actually belongs to the King.",
+                "key": "illegalAppropriation",
+            },
+            {
+                "label": "Alright, I just need to pass through.",
+                "key": "needToPass",
+            }
+        ]
+    },
     // polite conversation
     "wayToChyceen": {
         "description": "—Then, w-w-welcome to Castle Brandon, the c-c-capital of N-new Chyceen R-re-republic.",

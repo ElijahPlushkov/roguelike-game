@@ -7,6 +7,7 @@ import { npcData as agraWarchief} from "./agra-warchief.js";
 import { npcData as muaRanuAntQueen } from "./mua-ranu-ant-queen.js";
 import { npcData as antColonyTrader } from "./ant-colony-trader.js";
 import { npcData as cindelGuattaFirstKingdomSiteHunter } from "./cindel-guatta-first-kingdom-site-hunter.js";
+import { npcData as caravanCampLaroStar } from "./caravan-camp-laro-star.js";
 import { npcData as castleBrandonSharpshooterApterus} from "./castle-brandon-sharpshooter-apterus.js";
 import { npcData as castleBrandonWrightPyrhus } from "./castle-brandon-wright-pyrhus.js";
 import { npcData as castleBrandonPriestCoris } from "./castle-brandon-priest-coris.js";
@@ -22,6 +23,7 @@ export const npcRegistry = {
     "mua-ranu-ant-queen": muaRanuAntQueen,
     "ant-colony-trader": antColonyTrader,
     "cindel-guatta-first-kingdom-site-hunter": cindelGuattaFirstKingdomSiteHunter,
+    "caravan-camp-laro-star": caravanCampLaroStar,
     "castle-brandon-sharpshooter-apterus": castleBrandonSharpshooterApterus,
     "castle-brandon-wright-pyrhus": castleBrandonWrightPyrhus,
     "castle-brandon-priest-coris": castleBrandonPriestCoris,

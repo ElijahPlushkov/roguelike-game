@@ -46,6 +46,10 @@
     background-image: url("../tileImages/grass-tile.png");
 }
 
+.centipede {
+    background-image: url("../tileImages/centipede-tile.png");
+}
+
 .boulder {
     background-color: var(--boulder-tile);
 }
@@ -66,6 +70,10 @@
 
 .water {
     background-image: url("../tileImages/water-tile.png");
+}
+
+.shallow-water {
+    background-image: url("../tileImages/shallow-water-tile.png");
 }
 
 .npc {

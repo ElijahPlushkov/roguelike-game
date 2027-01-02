@@ -130,6 +130,12 @@ function drawTiles(tile, x, y, tileType) {
                 tile.dataset.type = "water";
                 tile.dataset.walkable = false;
                 break;
+            case "≈.":
+                tile.classList.add("shallow-water");
+                // tile.textContent = "≈";
+                tile.dataset.type = "shallow water";
+                tile.dataset.walkable = true;
+                break;
             case "Δ":
                 tile.classList.add("camp");
                 tile.dataset.type = "camp";
@@ -205,6 +211,12 @@ function drawTiles(tile, x, y, tileType) {
                 tile.classList.add("wormway");
                 tile.textContent = "Đ";
                 tile.dataset.type = "wormway";
+                tile.dataset.walkable = true;
+                break;
+            case "⋱":
+                tile.classList.add("centipede");
+                // tile.textContent = "Đ";
+                tile.dataset.type = "centipede";
                 tile.dataset.walkable = true;
                 break;
             case "*":

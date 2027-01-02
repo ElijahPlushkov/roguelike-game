@@ -1,6 +1,7 @@
 import { revealSection } from "../dynamicSectionHandler.js";
 import {
     antColonyAreInfectedAntsDefeated,
+    caravanCampLaroStarMerchantOutcomes,
     firstKingdomHunterEncounter,
     firstKingdomSiteChlorophiusCelliaSwitchers,
     firstKingdomSiteCindelGuattaRescued,
@@ -45,6 +46,11 @@ export const specialEventData = {
             "id": "first-kingdom-site-mold-undead-priest",
             "hasOccurred": false,
             "script": () => firstKingdomSitePriestSlain()
+        },
+        {
+            "id": "caravanCampLaroStarMerchantOutcomes",
+            "hasOccurred": false,
+            "script": () => caravanCampLaroStarMerchantOutcomes()
         }
     ]
 }
